@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Averaging Two Good Robot Demonstrations Drives Straight Into the Obstacle — MIT 6.4210 (Robotic Manipulation)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.4210 (Robotic Manipulation)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit64210-diffusion-policy · information</div>
+      <h1>Why Averaging Two Good Robot Demonstrations Drives Straight Into the Obstacle</h1>
+      <p class="sd-lead">Why does a robot trained to copy human demonstrations sometimes freeze or crash straight into an obstacle sitting between two clean paths?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> left, right, average, crash, pick</p>
+        <p>When half of human demos go left around a post and half go right, a simple regression model learns to output the average of both. The average of left and right points straight into the post and causes a crash. Generating one full action plan from a multi-choice distribution lets the robot pick either left or right cleanly.</p>
+        <p><strong>What flips the answer:</strong> If a task only ever has one single valid path with no forks, predicting the plain average works cleanly and runs faster.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Diffusion Policy models a robot&#x27;s action chunk as a conditional generative distribution refined from noise rather than predicting one mean action via squared-error regression.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>When half of human demonstrations go left around an obstacle and half go right, a generative sampler picks one clean valid path (left OR right) instead of outputting their average straight into the obstacle.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>Human manipulation tasks naturally have multiple equally valid ways to succeed; unimodal mean-squared regression collapses distinct valid modes into invalid hybrids.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>If half of drivers steer left around a boulder and half steer right, averaging their steering wheels sends a robot straight into the boulder.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>On a single-solution task where every demonstration follows the exact same unique path, plain squared-error regression matches generative action sampling at lower inference cost.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Asking a GPS to average the northern highway and southern highway around a lake—the midpoint line runs straight through the water.</p>
+        <p><strong>What the analogy does not preserve:</strong> A GPS knows the lake is impassable on a map, whereas imitation learning must infer valid action modes purely from finite human demonstrations.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A surgical suturing robot trained by MSE imitation on two expert surgeons (one clockwise knot-tier, one counter-clockwise) tangles the thread in the middle. Why?</p>
+        <p><strong>Same mechanism:</strong> MSE regression averages two incompatible valid demonstration modes into an invalid midpoint action; multimodal action-chunk generation resolves mode collapse.</p>
+        <p><strong>Strong answer:</strong> Identifies multimodal demonstration averaging under MSE and proposes conditional generative action-chunk policies (like Diffusion Policy) to sample one coherent mode.</p>
+        <p><strong>Partial answer:</strong> Suggests training only on one surgeon&#x27;s data without explaining why MSE fails on multimodal distributions.</p>
+        <p><strong>Misconception:</strong> Thinks collecting twice as many mixed demonstrations will fix MSE mode averaging.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Diffusion Policy</strong></td><td>A visuomotor policy that generates coherent multi-step action chunks via iterative denoising to represent multimodal behaviors.</td></tr><tr><td><strong>Action-chunking</strong></td><td>Predicting a short coherent sequence of future actions together so the robot stays committed to one chosen mode.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-manipulation-toc.html</code> (SHA-256: <code>6c90e02122fe27f4...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers multimodal visuomotor imitation from MIT 6.4210; diffusion policies still fail outside the spatial/visual support of training demos.</p>
+        <ul><li><code>raw-material/sources/mit-manipulation-toc.html: Behavior Cloning and Diffusion Policy</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

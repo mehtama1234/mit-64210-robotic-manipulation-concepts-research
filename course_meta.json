@@ -1,0 +1,10 @@
+{
+  "title": "MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)",
+  "short_title": "MIT 6.4210 (Robotic Manipulation)",
+  "institution": "MIT CSAIL",
+  "term": "Fall 2026 (Russ Tedrake)",
+  "official_url": "https://manipulation.csail.mit.edu/",
+  "hero_question": "Why is picking up a cluttered mug in a real kitchen still so much harder than playing grandmaster chess?",
+  "hero_answer": "Physical manipulation couples noisy 3D perception, non-smooth contact friction cones, arm singularities, and multimodal human demonstrations under real-time force feedback.",
+  "source_count": 1
+}

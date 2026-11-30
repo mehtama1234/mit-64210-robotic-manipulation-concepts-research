@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Planning in Joint-Angle Space Turns a Complex Robot Arm Into One Moving Point — MIT 6.4210 (Robotic Manipulation)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.4210 (Robotic Manipulation)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit64210-cspace-planning · boundary_constraint</div>
+      <h1>Why Planning in Joint-Angle Space Turns a Complex Robot Arm Into One Moving Point</h1>
+      <p class="sd-lead">How can a robot plan a path for a seven-joint arm around a crowded shelf without banging its elbow?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> joint, point, maze, free, narrow</p>
+        <p>Watching only the hand tip misses the elbow swinging into the shelf. Instead, list all seven joint angles together so the entire robot pose becomes one single point inside a seven-dimensional maze. Any curve through the free zone of that maze guarantees the whole arm moves without a single bump.</p>
+        <p><strong>What flips the answer:</strong> If the only safe path squeezes through a razor-narrow corridor of joint angles, blind random guessing takes a long time to find it.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Motion planners map 3D workspace obstacles into forbidden regions of the robot&#x27;s joint-angle configuration space (C-space) and connect start to goal with sampling-based trees or convex graphs of free sets.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>In configuration space, the entire multi-link robot arm shrinks to a single point, so collision-free motion reduces to finding a continuous curve that stays inside free space.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>Planning only for the hand tip in 3D space ignores elbow collisions with shelves and gets trapped behind concave obstacles.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Turning the problem of carrying a bulky L-shaped sofa around a tight hallway corner into tracing a single pencil line through a pre-marked maze of allowed sofa positions and angles.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If a narrow doorway passage occupies a tiny fraction of high-dimensional joint space, uniform random sampling may miss the passage unless guided by convex free regions or informed sampling.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Solving a Rubik&#x27;s cube as a path of valid cube states rather than staring at one single colored sticker.</p>
+        <p><strong>What the analogy does not preserve:</strong> A Rubik&#x27;s cube has discrete finite moves, whereas robot joint angles form a continuous high-dimensional space where exact obstacle boundaries are too complex to write down explicitly.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A factory painting arm moves its spray nozzle in a straight 3D line between two car panels, and its upper arm slams into the car roof. Why did straight-line hand planning fail?</p>
+        <p><strong>Same mechanism:</strong> A collision-free hand path in 3D does not guarantee the full joint configuration stays inside collision-free C-space.</p>
+        <p><strong>Strong answer:</strong> Explains full-body configuration-space planning (RRT/PRM or GCS over convex free sets) so every link&#x27;s collision constraints are checked jointly.</p>
+        <p><strong>Partial answer:</strong> Says the planner should check elbow collisions without formulating full joint configuration space.</p>
+        <p><strong>Misconception:</strong> Thinks a straight line for the end-effector in 3D is always the shortest safe robot motion.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Configuration space (C-space)</strong></td><td>The space of all joint-angle vectors where the entire robot reduces to one point.</td></tr><tr><td><strong>Sampling-based / GCS motion planning</strong></td><td>Finding collision-free paths through C-space using random trees or shortest paths across convex free regions.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-manipulation-toc.html</code> (SHA-256: <code>6c90e02122fe27f4...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers kinematic collision-free planning from MIT 6.4210; dynamic contact-rich tasks also require force and momentum constraints.</p>
+        <ul><li><code>raw-material/sources/mit-manipulation-toc.html: Motion Planning and Graphs of Convex Sets</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

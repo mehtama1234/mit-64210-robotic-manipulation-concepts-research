@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Acting Like a Soft Spring Beats Rigid Position Tracking During Contact — MIT 6.4210 (Robotic Manipulation)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.4210 (Robotic Manipulation)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit64210-impedance-control · boundary_constraint</div>
+      <h1>Why Acting Like a Soft Spring Beats Rigid Position Tracking During Contact</h1>
+      <p class="sd-lead">Why do rigid industrial robot arms snap pegs or dent tables when a hole is off by just two millimeters?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> stiff, spring, bump, force, yield</p>
+        <p>A stiff arm tries to force its hand to an exact target point no matter what sits in the way. If a camera is off by two millimeters and the hand hits a solid wall, a stiff controller cranks motor force to maximum until something breaks. Making the arm act like a tuned spring lets it yield gently on a bump and slide right into the hole.</p>
+        <p><strong>What flips the answer:</strong> In open free space far from any solid obstacle, a stiff arm tracks fast paths accurately without causing any contact force spike.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Impedance/stiffness control commands joint torques that make the robot hand behave like a programmable virtual spring-damper instead of enforcing rigid millimeter position targets.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>When the robot touches a stiff table or peg-hole wall with 2 mm of perception error, a virtual spring yields gently with bounded force instead of commanding infinite torque and jamming.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>Rigid position control over stiff physical contact turns tiny sensor uncertainty into destructive contact forces.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Wiping a chalkboard with a relaxed wrist that presses gently along the glass instead of locking your arm rigid like a steel battering ram.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If you command a stiff position controller 3 mm inside a steel table, contact force spikes to the motor torque limit immediately; a compliant spring caps force at stiffness times 3 mm.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Opening a sticky cabinet door by letting your hand follow the hinge arc rather than pulling in a rigid straight line.</p>
+        <p><strong>What the analogy does not preserve:</strong> Human arms have mechanical muscle compliance built into tendons, whereas electric robot arms often synthesize compliance through high-rate torque feedback loops that can oscillate if delayed.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A surgical robot inserts a probe into tissue that moves 2 mm with breathing. Why is compliant force/impedance control safer than high-gain position tracking?</p>
+        <p><strong>Same mechanism:</strong> Controlled compliance bounds peak contact force under millimeter geometric uncertainty.</p>
+        <p><strong>Strong answer:</strong> Explains that high-gain position control converts 2 mm motion uncertainty into huge contact force spikes, whereas impedance control caps force via programmable stiffness and damping.</p>
+        <p><strong>Partial answer:</strong> Says softer control is gentler without linking contact stiffness to perception/position error.</p>
+        <p><strong>Misconception:</strong> Thinks buying a more precise motor encoder eliminates contact jamming under environment uncertainty.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Impedance / stiffness control</strong></td><td>Controlling the spring-and-damper force response of a robot hand rather than forcing rigid coordinates.</td></tr><tr><td><strong>Contact jamming</strong></td><td>Wedging caused when rigid position commands fight stiff physical geometry under small alignment errors.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-manipulation-toc.html</code> (SHA-256: <code>6c90e02122fe27f4...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers virtual spring-damper contact control from MIT 6.4210; requires low-latency torque sensing or backdrivable actuators.</p>
+        <ul><li><code>raw-material/sources/mit-manipulation-toc.html: Force Control and Impedance Control</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

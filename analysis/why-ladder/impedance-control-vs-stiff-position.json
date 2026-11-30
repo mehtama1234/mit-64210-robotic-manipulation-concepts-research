@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:mit64210-impedance-control",
+  "title": "Why Acting Like a Soft Spring Beats Rigid Position Tracking During Contact",
+  "kind": "course_lecture",
+  "provenance": {
+    "source": "raw-material/sources/mit-manipulation-toc.html",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "6c90e02122fe27f465a9a3736c9a6011595699cc3338bac83ca6019482ec4263"
+  },
+  "why_ladder": {
+    "what_changed": "Impedance/stiffness control commands joint torques that make the robot hand behave like a programmable virtual spring-damper instead of enforcing rigid millimeter position targets.",
+    "why_it_helps": "When the robot touches a stiff table or peg-hole wall with 2 mm of perception error, a virtual spring yields gently with bounded force instead of commanding infinite torque and jamming.",
+    "why_that_matters": "Rigid position control over stiff physical contact turns tiny sensor uncertainty into destructive contact forces.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Wiping a chalkboard with a relaxed wrist that presses gently along the glass instead of locking your arm rigid like a steel battering ram.",
+    "disproof_test": "If you command a stiff position controller 3 mm inside a steel table, contact force spikes to the motor torque limit immediately; a compliant spring caps force at stiffness times 3 mm."
+  },
+  "mml": {
+    "question_and_purpose": "Why do rigid industrial robot arms snap pegs or dent tables when a hole is off by just two millimeters?",
+    "everyday_words": [
+      "stiff",
+      "spring",
+      "bump",
+      "force",
+      "yield"
+    ],
+    "layer_1_plain_answer": "A stiff arm tries to force its hand to an exact target point no matter what sits in the way. If a camera is off by two millimeters and the hand hits a solid wall, a stiff controller cranks motor force to maximum until something breaks. Making the arm act like a tuned spring lets it yield gently on a bump and slide right into the hole.",
+    "answer_changing_condition": "In open free space far from any solid obstacle, a stiff arm tracks fast paths accurately without causing any contact force spike.",
+    "familiar_situation": "Opening a sticky cabinet door by letting your hand follow the hinge arc rather than pulling in a rigid straight line.",
+    "what_analogy_does_not_preserve": "Human arms have mechanical muscle compliance built into tendons, whereas electric robot arms often synthesize compliance through high-rate torque feedback loops that can oscillate if delayed.",
+    "transfer": {
+      "unfamiliar_puzzle": "A surgical robot inserts a probe into tissue that moves 2 mm with breathing. Why is compliant force/impedance control safer than high-gain position tracking?",
+      "same_mechanism_note": "Controlled compliance bounds peak contact force under millimeter geometric uncertainty."
+    },
+    "rubric": {
+      "strong": "Explains that high-gain position control converts 2 mm motion uncertainty into huge contact force spikes, whereas impedance control caps force via programmable stiffness and damping.",
+      "partial": "Says softer control is gentler without linking contact stiffness to perception/position error.",
+      "misconception": "Thinks buying a more precise motor encoder eliminates contact jamming under environment uncertainty."
+    },
+    "precise_terms": [
+      {
+        "term": "Impedance / stiffness control",
+        "plain_meaning": "Controlling the spring-and-damper force response of a robot hand rather than forcing rigid coordinates."
+      },
+      {
+        "term": "Contact jamming",
+        "plain_meaning": "Wedging caused when rigid position commands fight stiff physical geometry under small alignment errors."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/mit-manipulation-toc.html: Force Control and Impedance Control"
+      ],
+      "evidence_boundaries": "Covers virtual spring-damper contact control from MIT 6.4210; requires low-latency torque sensing or backdrivable actuators.",
+      "verification_script": "experiments/run_all.py"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

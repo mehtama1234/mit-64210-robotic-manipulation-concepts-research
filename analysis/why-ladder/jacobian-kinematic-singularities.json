@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:mit64210-kinematic-singularities",
+  "title": "Why Straightening a Robot Elbow Destroys Freedom in One Direction",
+  "kind": "course_lecture",
+  "provenance": {
+    "source": "raw-material/sources/mit-manipulation-toc.html",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "6c90e02122fe27f465a9a3736c9a6011595699cc3338bac83ca6019482ec4263"
+  },
+  "why_ladder": {
+    "what_changed": "Differential inverse kinematics maps desired hand velocity to joint velocities through the damped pseudoinverse of the arm's geometric Jacobian.",
+    "why_it_helps": "Monitoring the smallest singular value of the Jacobian detects near-singular arm postures and damps joint speeds before commands blow up to infinity.",
+    "why_that_matters": "When an arm fully extends its elbow, two joint axes align and the hand loses the physical ability to move outward, causing naive velocity inversion to command violent joint whips.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Extending your own arm completely straight at the elbow: you can swing your hand up or sideways, but you cannot push your hand straight forward another inch without moving your shoulder.",
+    "disproof_test": "Command a tiny outward hand velocity near a fully straightened elbow using an undamped inverse Jacobian: commanded joint angular velocity explodes toward infinity."
+  },
+  "mml": {
+    "question_and_purpose": "Why can asking a robot hand to move one slow centimeter suddenly make its elbow whip violently?",
+    "everyday_words": [
+      "elbow",
+      "straight",
+      "speed",
+      "whip",
+      "cushion"
+    ],
+    "layer_1_plain_answer": "When a robot arm stretches its elbow nearly straight, moving the hand even a tiny step outward requires huge joint angles. A naive controller that divides hand speed by that tiny leverage commands an explosive joint whip. Adding a small damping cushion trades a millimeter of tracking accuracy to keep joint speed smooth and safe.",
+    "answer_changing_condition": "In the comfortable middle of the arm's reach with a bent elbow, leverage is healthy in every direction and no whip occurs.",
+    "familiar_situation": "Trying to pull a slack rope tight from the middle—the straighter the rope gets, the harder you must yank sideways to pull the ends one millimeter closer.",
+    "what_analogy_does_not_preserve": "A rope only pulls in tension, whereas a multi-joint robot arm can hit internal singularities even inside its workspace when two rotary axes line up (gimbal lock).",
+    "transfer": {
+      "unfamiliar_puzzle": "A camera crane arm smoothly tracks an actor until the boom passes directly overhead, where the pan motor suddenly spins wildly at max RPM. What geometric event happened?",
+      "same_mechanism_note": "Passing directly overhead aligns the crane axes into a kinematic singularity where finite target velocity demands infinite motor velocity unless damped."
+    },
+    "rubric": {
+      "strong": "Identifies the overhead kinematic singularity (loss of rank in velocity mapping) and fixes it with damped least-squares velocity control or trajectory planning away from the singular axis.",
+      "partial": "Notes overhead tracking is awkward for a pan-tilt rig without naming velocity blow-up or damped inversion.",
+      "misconception": "Thinks upgrading to a faster pan motor eliminates the singularity."
+    },
+    "precise_terms": [
+      {
+        "term": "Kinematic singularity",
+        "plain_meaning": "An arm posture where aligned joint axes lose a degree of motion freedom and naive inverse velocity explodes."
+      },
+      {
+        "term": "Damped least-squares inverse kinematics",
+        "plain_meaning": "Adding a small regularization cushion to the Jacobian inverse so joint speeds stay bounded near singularities."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/mit-manipulation-toc.html: Basic Pick and Place and Differential Inverse Kinematics"
+      ],
+      "evidence_boundaries": "Covers differential kinematics from MIT 6.4210; global collision-free motion planning is needed for large obstacle avoidance.",
+      "verification_script": "experiments/run_all.py"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

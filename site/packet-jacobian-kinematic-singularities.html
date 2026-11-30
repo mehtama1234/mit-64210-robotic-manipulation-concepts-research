@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Straightening a Robot Elbow Destroys Freedom in One Direction — MIT 6.4210 (Robotic Manipulation)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.4210 (Robotic Manipulation)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit64210-kinematic-singularities · boundary_constraint</div>
+      <h1>Why Straightening a Robot Elbow Destroys Freedom in One Direction</h1>
+      <p class="sd-lead">Why can asking a robot hand to move one slow centimeter suddenly make its elbow whip violently?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> elbow, straight, speed, whip, cushion</p>
+        <p>When a robot arm stretches its elbow nearly straight, moving the hand even a tiny step outward requires huge joint angles. A naive controller that divides hand speed by that tiny leverage commands an explosive joint whip. Adding a small damping cushion trades a millimeter of tracking accuracy to keep joint speed smooth and safe.</p>
+        <p><strong>What flips the answer:</strong> In the comfortable middle of the arm&#x27;s reach with a bent elbow, leverage is healthy in every direction and no whip occurs.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Differential inverse kinematics maps desired hand velocity to joint velocities through the damped pseudoinverse of the arm&#x27;s geometric Jacobian.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Monitoring the smallest singular value of the Jacobian detects near-singular arm postures and damps joint speeds before commands blow up to infinity.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>When an arm fully extends its elbow, two joint axes align and the hand loses the physical ability to move outward, causing naive velocity inversion to command violent joint whips.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Extending your own arm completely straight at the elbow: you can swing your hand up or sideways, but you cannot push your hand straight forward another inch without moving your shoulder.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>Command a tiny outward hand velocity near a fully straightened elbow using an undamped inverse Jacobian: commanded joint angular velocity explodes toward infinity.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Trying to pull a slack rope tight from the middle—the straighter the rope gets, the harder you must yank sideways to pull the ends one millimeter closer.</p>
+        <p><strong>What the analogy does not preserve:</strong> A rope only pulls in tension, whereas a multi-joint robot arm can hit internal singularities even inside its workspace when two rotary axes line up (gimbal lock).</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A camera crane arm smoothly tracks an actor until the boom passes directly overhead, where the pan motor suddenly spins wildly at max RPM. What geometric event happened?</p>
+        <p><strong>Same mechanism:</strong> Passing directly overhead aligns the crane axes into a kinematic singularity where finite target velocity demands infinite motor velocity unless damped.</p>
+        <p><strong>Strong answer:</strong> Identifies the overhead kinematic singularity (loss of rank in velocity mapping) and fixes it with damped least-squares velocity control or trajectory planning away from the singular axis.</p>
+        <p><strong>Partial answer:</strong> Notes overhead tracking is awkward for a pan-tilt rig without naming velocity blow-up or damped inversion.</p>
+        <p><strong>Misconception:</strong> Thinks upgrading to a faster pan motor eliminates the singularity.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Kinematic singularity</strong></td><td>An arm posture where aligned joint axes lose a degree of motion freedom and naive inverse velocity explodes.</td></tr><tr><td><strong>Damped least-squares inverse kinematics</strong></td><td>Adding a small regularization cushion to the Jacobian inverse so joint speeds stay bounded near singularities.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-manipulation-toc.html</code> (SHA-256: <code>6c90e02122fe27f4...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers differential kinematics from MIT 6.4210; global collision-free motion planning is needed for large obstacle avoidance.</p>
+        <ul><li><code>raw-material/sources/mit-manipulation-toc.html: Basic Pick and Place and Differential Inverse Kinematics</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

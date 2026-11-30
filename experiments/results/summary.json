@@ -1,0 +1,73 @@
+{
+  "experiments": [
+    {
+      "id": "friction_cone_slip",
+      "title": "Experiment 1: Surface Slope Outside Friction Cone Ejects Object Under Squeeze",
+      "limit": "boundary_constraint",
+      "finding": "With mu=0.5 (cone angle 26.6 deg) and 10 N squeeze, a 15-deg contact has 0.00 N net slip (locked), while a 35-deg taper has 2.00 N net ejection force.",
+      "chart_title": "Net Unopposed Ejection Force (N) Under 10 N Pinch (0 = locked grasp)",
+      "bars": [
+        {
+          "label": "Inside cone (15 deg slope)",
+          "value": 0.05,
+          "display": "0.00 N (locked)",
+          "highlight": true
+        },
+        {
+          "label": "Outside cone (35 deg taper)",
+          "value": 2.0,
+          "display": "2.00 N (ejects!)",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "impedance_contact_force",
+      "title": "Experiment 2: Compliant Spring Caps Contact Force 100x Lower on 2 mm Error",
+      "limit": "boundary_constraint",
+      "finding": "A 2 mm camera error produces 100.0 N of jamming force under rigid position control vs just 1.0 N under compliant impedance control.",
+      "chart_title": "Peak Contact Force (N) From 2 mm Alignment Error (lower is safer)",
+      "bars": [
+        {
+          "label": "Rigid position control (Kp=50k)",
+          "value": 100.0,
+          "display": "100.0 N (jams!)",
+          "highlight": false
+        },
+        {
+          "label": "Compliant impedance (Kp=500)",
+          "value": 1.0,
+          "display": "1.0 N (safe)",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "singularity_velocity",
+      "title": "Experiment 3: Damped Inversion Stops Joint Whip Near Straightened Elbow",
+      "limit": "boundary_constraint",
+      "finding": "Commanding 0.1 m/s outward near a 2-deg elbow spikes undamped joint speed to 2.87 rad/s (29x normal 0.10), while damped inversion holds it at 0.31 rad/s.",
+      "chart_title": "Commanded Joint Angular Speed (rad/s) for 0.1 m/s Hand Move",
+      "bars": [
+        {
+          "label": "Undamped near singularity (2 deg)",
+          "value": 2.87,
+          "display": "2.87 rad/s (whip!)",
+          "highlight": false
+        },
+        {
+          "label": "Damped near singularity (2 deg)",
+          "value": 0.31,
+          "display": "0.31 rad/s (safe)",
+          "highlight": true
+        },
+        {
+          "label": "Healthy bent elbow (90 deg)",
+          "value": 0.1,
+          "display": "0.10 rad/s",
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}
