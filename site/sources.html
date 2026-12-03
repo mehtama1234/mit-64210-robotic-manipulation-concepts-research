@@ -1,54 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evidence Ledger — MIT 6.4210 (Robotic Manipulation)</title>
-  <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="reader.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · MIT 6.4210: Robotic Manipulation</title>
+<link rel="stylesheet" href="sd-kit/site.css">
 </head>
-<body>
-  <nav class="sd-nav">
-    <div class="sd-brand"><a href="index.html">MIT 6.4210 (Robotic Manipulation)</a></div>
-    <div>
-      <a href="index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="sources.html">Evidence Ledger</a>
-      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
-    </div>
-  </nav>
-  
-  <header class="sd-hero">
-    <div class="sd-wrap">
-      <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
-      <h1>Pinned Sources &amp; Review Gate</h1>
-      <p class="sd-lead">Official course URL: <a style="color:#f7c7a9" href="https://manipulation.csail.mit.edu/">https://manipulation.csail.mit.edu/</a></p>
-    </div>
-  </header>
-  <main class="sd-wrap"><section class="sd-section">
-    <table class="sd-table">
-      <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
-      <tbody><tr><td>course_concept:mit64210-cspace-planning</td><td><code>raw-material/sources/mit-manipulation-toc.html</code></td><td><code>6c90e02122fe27f4...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit64210-diffusion-policy</td><td><code>raw-material/sources/mit-manipulation-toc.html</code></td><td><code>6c90e02122fe27f4...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit64210-friction-cones</td><td><code>raw-material/sources/mit-manipulation-toc.html</code></td><td><code>6c90e02122fe27f4...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit64210-icp-registration</td><td><code>raw-material/sources/mit-manipulation-toc.html</code></td><td><code>6c90e02122fe27f4...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit64210-impedance-control</td><td><code>raw-material/sources/mit-manipulation-toc.html</code></td><td><code>6c90e02122fe27f4...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit64210-kinematic-singularities</td><td><code>raw-material/sources/mit-manipulation-toc.html</code></td><td><code>6c90e02122fe27f4...</code></td><td>draft_awaiting_meaning_review</td></tr></tbody>
-    </table>
-  </section></main>
-
-  <footer class="sd-footer">
-    <div class="sd-wrap">
-      <strong>MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
-    </div>
-  </footer>
-  <script>
-    (function () {
-      var btn = document.getElementById("themeToggle");
-      var saved = localStorage.getItem("sd-theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
-      btn.addEventListener("click", function () {
-        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", cur);
-        localStorage.setItem("sd-theme", cur);
-      });
-    })();
-  </script>
+<body class="sx-page">
+<main class="sx-wrap"><p class="sx-kicker">MIT 6.4210: Robotic Manipulation</p><h1 class="sx-h1">Sources</h1><p class="sx-lede">Source: the open textbook for MIT 6.4210, Robotic Manipulation, Fall 2026: its chapter list, short concept notes, and short re-runs of our own.</p><section aria-label="Notes"><ul class="sx-notes"><li>The units are our grouping of neighbouring ideas; the textbook does not name them.</li><li>The material is the textbook's chapter list and six short concept notes. The chapters themselves are not held, so a chapter is named only where its title matches a note.</li><li>Every concept note is still a draft awaiting its meaning review, so each idea here is a first reading, not a settled one.</li><li>The numbers in the elbow, grip and spring ideas come from short re-runs of our own that repeat the idea. They are not the textbook's own printed output.</li><li>Learning from demonstrations has no chapter in the chapter list, so its note is the only source for that idea.</li><li>Everyday pictures are analogies: each keeps the mechanism and drops detail.</li></ul></section><section aria-label="Reference"><div class="sx-table-wrap"><table class="sx-table"><caption>Reference</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Year of the course</td><td>2,026</td><td></td><td>raw-material/sources/mit-manipulation-toc.html</td><td>Fall 2026 semester</td></tr>
+<tr><td>Chapter on picking and placing with differential kinematics</td><td>3</td><td></td><td>raw-material/sources/mit-manipulation-toc.html</td><td>Chapter 3: Basic Pick and Place</td></tr>
+<tr><td>Chapter on pose estimation</td><td>4</td><td></td><td>raw-material/sources/mit-manipulation-toc.html</td><td>Chapter 4: Geometric Pose Estimation</td></tr>
+<tr><td>Chapter on bin picking and grasp selection</td><td>5</td><td></td><td>raw-material/sources/mit-manipulation-toc.html</td><td>Chapter 5: Bin Picking</td></tr>
+<tr><td>Chapter on motion planning</td><td>6</td><td></td><td>raw-material/sources/mit-manipulation-toc.html</td><td>Chapter 6: Motion Planning</td></tr>
+<tr><td>Chapter on manipulator control</td><td>8</td><td></td><td>raw-material/sources/mit-manipulation-toc.html</td><td>Chapter 8: Manipulator Control</td></tr>
+</tbody></table></div></section><section aria-label="Reaching: where the arm can go"><h2 class="sx-h2">Unit 1 · Reaching: where the arm can go</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Reaching: where the arm can go</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>A straight elbow loses a direction: Hand speed asked for</td><td>0.1 m/s</td><td>Re-run of the lecture's idea</td><td>experiments/run_all.py</td><td># Desired outward speed v=0.1 m/s</td></tr>
+<tr><td>A straight elbow loses a direction: Elbow bend near straight</td><td>2 degrees</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>near a 2-deg elbow spikes undamped joint speed</td></tr>
+<tr><td>A straight elbow loses a direction: Healthy elbow bend</td><td>90 degrees</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Healthy bent elbow (90 deg)</td></tr>
+<tr><td>A straight elbow loses a direction: Joint speed, undamped, near straight</td><td>2.87 rad/s</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>spikes undamped joint speed to 2.87 rad/s</td></tr>
+<tr><td>A straight elbow loses a direction: Joint speed, damped, near straight</td><td>0.31 rad/s</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>damped inversion holds it at 0.31 rad/s</td></tr>
+<tr><td>A straight elbow loses a direction: Joint speed at a healthy bend</td><td>0.1 rad/s</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[2].bars[2].value</td></tr>
+<tr><td>A straight elbow loses a direction: Spike against a healthy bend</td><td>29 times</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>(29x normal 0.10)</td></tr>
+<tr><td>A straight elbow loses a direction: Damping cushion</td><td>0.1 damping</td><td>Re-run of the lecture's idea</td><td>experiments/run_all.py</td><td># Damped least squares (lambda=0.1)</td></tr>
+<tr><td>Plan in joint angles, where the arm is one point: Joints in the example arm</td><td>7 joints</td><td>From a concept note</td><td>analysis/why-ladder/configuration-space-collision-free-planning.json</td><td>words: seven-joint arm</td></tr>
+</tbody></table></div></section>
+<section aria-label="Sensing and gripping: fit the shape, hold it"><h2 class="sx-h2">Unit 2 · Sensing and gripping: fit the shape, hold it</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Sensing and gripping: fit the shape, hold it</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Pair the dots, then snap the model on: Backward start that traps the match</td><td>180 degrees</td><td>From a concept note</td><td>analysis/why-ladder/icp-point-cloud-registration.json</td><td>rotated 180 degrees backward</td></tr>
+<tr><td>Pair the dots, then snap the model on: Gap between two scans in the lidar puzzle</td><td>100 ms</td><td>From a concept note</td><td>analysis/why-ladder/icp-point-cloud-registration.json</td><td>taken 100 ms apart</td></tr>
+<tr><td>Grip inside the friction cone, not harder: Friction coefficient</td><td>0.5 friction</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>With mu=0.5 (cone angle 26.6 deg)</td></tr>
+<tr><td>Grip inside the friction cone, not harder: Cone half-angle</td><td>26.6 degrees</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>With mu=0.5 (cone angle 26.6 deg)</td></tr>
+<tr><td>Grip inside the friction cone, not harder: Squeeze</td><td>10 N</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>and 10 N squeeze</td></tr>
+<tr><td>Grip inside the friction cone, not harder: Contact slope inside the cone</td><td>15 degrees</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>a 15-deg contact has 0.00 N net slip</td></tr>
+<tr><td>Grip inside the friction cone, not harder: Contact slope outside the cone</td><td>35 degrees</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>a 35-deg taper has 2.00 N net ejection force</td></tr>
+<tr><td>Grip inside the friction cone, not harder: Ejecting force at the inside slope</td><td>0 N</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>a 15-deg contact has 0.00 N net slip</td></tr>
+<tr><td>Grip inside the friction cone, not harder: Ejecting force at the outside slope</td><td>2 N</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>a 35-deg taper has 2.00 N net ejection force</td></tr>
+</tbody></table></div></section>
+<section aria-label="Touch and demonstration: give a little, choose one"><h2 class="sx-h2">Unit 3 · Touch and demonstration: give a little, choose one</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Touch and demonstration: give a little, choose one</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Act like a spring where the hand meets a wall: Camera error</td><td>2 mm</td><td>Re-run of the lecture's idea</td><td>experiments/run_all.py</td><td># 2 mm (0.002 m) alignment error against stiff wall</td></tr>
+<tr><td>Act like a spring where the hand meets a wall: Stiff controller gain</td><td>50,000 N/m</td><td>Re-run of the lecture's idea</td><td>experiments/run_all.py</td><td>rigid Kp=50000 N/m</td></tr>
+<tr><td>Act like a spring where the hand meets a wall: Soft controller gain</td><td>500 N/m</td><td>Re-run of the lecture's idea</td><td>experiments/run_all.py</td><td>compliant Kp=500 N/m</td></tr>
+<tr><td>Act like a spring where the hand meets a wall: Peak force, stiff</td><td>100 N</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>produces 100.0 N of jamming force</td></tr>
+<tr><td>Act like a spring where the hand meets a wall: Peak force, soft</td><td>1 N</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>just 1.0 N under compliant impedance control</td></tr>
+<tr><td>Pick one of two good paths, not their average: Good paths around the obstacle</td><td>2 paths</td><td>From a concept note</td><td>analysis/why-ladder/diffusion-policy-multimodal-actions.json</td><td>words: Two Good Robot Demonstrations</td></tr>
+</tbody></table></div></section></main>
+<nav class="sx-nav" aria-label="Pages"><a href="index.html">MIT 6.4210: Robotic Manipulation</a></nav>
 </body>
 </html>
