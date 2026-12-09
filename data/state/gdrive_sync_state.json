@@ -5,64 +5,94 @@
     "force-closure-and-friction-cones-clean-writeup.md": {
       "id": "1NqsZy2RSWce4k1gldo0kP7ywcHGAeQfUZo7xi_fVjCo",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:52+00:00"
+      "updated_at": "2026-12-09T16:32:29+00:00"
     },
     "force-closure-and-friction-cones-notebooklm-source.md": {
       "id": "1RCOxvuJaUA1ptTE0Yhjmv58YKe4Ybl8HtRnHsCde6cc",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:55+00:00"
+      "updated_at": "2026-12-09T16:32:32+00:00"
     },
     "icp-point-cloud-registration-clean-writeup.md": {
       "id": "1yetnF0m8U-G1jBamvyGmfOVS4WFRlU2FaM2jqmnZtdk",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:57+00:00"
+      "updated_at": "2026-12-09T16:32:33+00:00"
     },
     "icp-point-cloud-registration-notebooklm-source.md": {
       "id": "1z-9JmiWjHNDwiwG_pPpC5rqKQldVoiGXw8UcOQQRwHE",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:59+00:00"
+      "updated_at": "2026-12-09T16:32:36+00:00"
     },
     "impedance-control-vs-stiff-position-clean-writeup.md": {
       "id": "1a7uWoxj3ROnSvYa0Qt24bnPJpGz8fFLIcl4Qw6kNFKQ",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:18:02+00:00"
+      "updated_at": "2026-12-09T16:32:38+00:00"
     },
     "impedance-control-vs-stiff-position-notebooklm-source.md": {
       "id": "1KonRhEub-Qvv3KH_hN43d0A8P8bICAghJTFbpDP7hb0",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:18:05+00:00"
+      "updated_at": "2026-12-09T16:32:40+00:00"
     },
     "jacobian-kinematic-singularities-clean-writeup.md": {
       "id": "1y0670xtRQUdsFosB0myMsgun7WqLqwcdzGlBqZRsFyI",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:18:08+00:00"
+      "updated_at": "2026-12-09T16:32:43+00:00"
     },
     "jacobian-kinematic-singularities-notebooklm-source.md": {
       "id": "1DCSOL5YmbWohVULbfXssFlCXjlCMhqP-a4Dk047aVTY",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:18:11+00:00"
+      "updated_at": "2026-12-09T16:32:45+00:00"
     },
     "force-closure-and-friction-cones-podcast-prompt.txt": {
       "id": "1gaol9CIRnh6vfJLcN_BBLRJA3ew0B0W9",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:18:11+00:00"
+      "updated_at": "2026-12-09T16:32:47+00:00"
     },
     "icp-point-cloud-registration-podcast-prompt.txt": {
       "id": "1B0MU4im91teAQ_1Luokv_LbuosjDL-Dz",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:18:12+00:00"
+      "updated_at": "2026-12-09T16:32:48+00:00"
     },
     "impedance-control-vs-stiff-position-podcast-prompt.txt": {
       "id": "1nH3TBAWOXdPIA9Zk_m2TAHHiV9WyAlDI",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:18:13+00:00"
+      "updated_at": "2026-12-09T16:32:49+00:00"
     },
     "jacobian-kinematic-singularities-podcast-prompt.txt": {
       "id": "1UxBo29t3KFD4U-vpWyRCVaMgpyYA1Zhj",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:18:14+00:00"
+      "updated_at": "2026-12-09T16:32:50+00:00"
+    },
+    "configuration-space-collision-free-planning-clean-writeup.md": {
+      "id": "1n_gzipzk6xXUSIN08SiJFNa-5vsBW5vR1vAsg6JzQSc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:32:18+00:00"
+    },
+    "configuration-space-collision-free-planning-notebooklm-source.md": {
+      "id": "164ru1cBPH_IvV-Cf-pq6J3nTqJPEZihen1LZlYurbE0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:32:21+00:00"
+    },
+    "diffusion-policy-multimodal-actions-clean-writeup.md": {
+      "id": "14XPhxgDnFllze5vUHPSqiROtAavFuBJpnYonGykSaOk",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:32:24+00:00"
+    },
+    "diffusion-policy-multimodal-actions-notebooklm-source.md": {
+      "id": "11aRPQ1Lb-md7sS4fBgbwQxUJ1ayMaJNmYOnM2kkXaFg",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:32:27+00:00"
+    },
+    "configuration-space-collision-free-planning-podcast-prompt.txt": {
+      "id": "1jPDl4KjRWPAb9sWq1qJcYblAoYcZwMb8",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:32:45+00:00"
+    },
+    "diffusion-policy-multimodal-actions-podcast-prompt.txt": {
+      "id": "12QE_YvI6yX_cjlUZ2N5RmBcMVSVn4jwi",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:32:46+00:00"
     }
   },
   "subfolder_url": "https://drive.google.com/drive/folders/1FrJcQqmbFWZ-d3244fI-nFdBbY35xxXk",
-  "updated_at": "2026-12-09T16:18:14+00:00"
+  "updated_at": "2026-12-09T16:32:50+00:00"
 }

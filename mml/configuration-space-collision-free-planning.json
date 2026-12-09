@@ -1,0 +1,84 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:configuration-space-collision-free-planning",
+  "kind": "domain_synthesis",
+  "domain_id": "mit-64210-robotic-manipulation-concepts-research",
+  "title": "Why Planning in Joint-Angle Space Turns a Complex Robot Arm Into One Moving Point",
+  "question_and_purpose": "How can a robot plan a path for a seven-joint arm around a crowded shelf without banging its elbow?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "joint",
+    "point",
+    "maze",
+    "free",
+    "narrow"
+  ],
+  "layer_1_plain_answer": "Watching only the hand tip misses the elbow swinging into the shelf. Instead, list every joint angle together so the whole arm becomes one single point inside a joint maze. Any smooth line through the free zone of that maze moves every part without a bump. If the only safe path squeezes through a narrow gap, random guessing takes a long time.",
+  "why_ladder": {
+    "what_changed": "Motion planners map 3D workspace obstacles into forbidden regions of the robot's joint-angle configuration space (C-space) and connect start to goal with sampling-based trees or convex graphs of free sets.",
+    "why_it_helps": "In configuration space, the entire multi-link robot arm shrinks to a single point, so collision-free motion reduces to finding a continuous curve that stays inside free space.",
+    "why_that_matters": "Planning only for the hand tip in 3D space ignores elbow collisions with shelves and gets trapped behind concave obstacles.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Turning the problem of carrying a bulky L-shaped sofa around a tight hallway corner into tracing a single pencil line through a pre-marked maze of allowed sofa positions and angles.",
+    "disproof_test": "If a narrow doorway passage occupies a tiny fraction of high-dimensional joint space, uniform random sampling misses the passage unless guided by convex free regions or informed sampling."
+  },
+  "familiar_situation": {
+    "example": "Solving a Rubik's cube as a path of valid cube states rather than staring at one single colored sticker.",
+    "what_analogy_does_not_preserve": "A Rubik's cube has discrete finite moves, whereas robot joint angles form a continuous high-dimensional space where exact obstacle boundaries are too complex to write down explicitly."
+  },
+  "concepts": [
+    {
+      "word": "joint",
+      "meaning": "One hinge angle of the robot arm that determines where its links sit."
+    },
+    {
+      "word": "point",
+      "meaning": "The single combined list of all joint angles describing the entire robot pose."
+    },
+    {
+      "word": "maze",
+      "meaning": "The map of allowed and blocked joint-angle combinations created by obstacles."
+    }
+  ],
+  "relationships": [
+    "Every 3D obstacle carves out a forbidden zone in joint-angle space.",
+    "A continuous curve inside the free zone guarantees every link avoids collisions."
+  ],
+  "mechanism": [
+    "Combine all joint angles into one configuration vector q.",
+    "Mark joint configurations where any arm link touches an obstacle as forbidden.",
+    "Search a continuous path from start to goal inside the collision-free region using sampling trees or Graphs of Convex Sets."
+  ],
+  "boundary": "When the only safe passage is a narrow corridor in high-dimensional joint space, uniform random sampling fails to cross it within a fixed sample budget.",
+  "precise_terms": [
+    {
+      "term": "Configuration space (C-space)",
+      "plain_anchor": "The space of all joint-angle vectors where the entire robot reduces to one point."
+    },
+    {
+      "term": "Graphs of Convex Sets (GCS)",
+      "plain_anchor": "Connecting convex collision-free regions in C-space to find shortest collision-free paths without blind random sampling."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/configuration-space-collision-free-planning.md",
+    "source_sha256": "8b91e4ff98dfe730760e9e922b75100fe6484098a891b67d40101e0b83d11c96",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Kinematic C-space planning does not capture dynamic contact forces, friction, or momentum constraints during contact-rich manipulation."
+  },
+  "challenge": "Could checking only the hand tip at 100 waypoints fix elbow collisions? No—between waypoints or along straight 3D lines, intermediate links can still sweep directly through shelf corners.",
+  "transfer": {
+    "scenario": "A factory painting arm moves its spray nozzle in a straight 3D line between two car panels, and its upper arm slams into the car roof.",
+    "question": "Why did straight-line hand planning fail, and how does joint-space planning prevent the crash?"
+  },
+  "rubric": {
+    "strong": "Explains full-body configuration-space planning (RRT/PRM or GCS over convex free sets) so every link's collision constraints are checked jointly.",
+    "partial": "Says the planner should check elbow collisions without formulating full joint configuration space.",
+    "misconception": "Thinks a straight line for the end-effector in 3D is always the shortest safe robot motion."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -53,6 +53,113 @@
         "trapped_from_165deg": true
       },
       "takeaway": "From a 15-deg initial guess, ICP snaps to RMSE=0.000000; from 165 deg, nearest-neighbor pairing locks into a flipped local trap (RMSE=1.910)."
+    },
+    {
+      "lab_id": "lab05_configuration_space_collision_free_planning",
+      "topic": "Configuration Space and Collision-Free Planning",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "workspace_line_collision_waypoints": 10,
+        "cspace_bfs_path_found": true,
+        "cspace_bfs_steps": 15,
+        "passage_sweep": [
+          {
+            "corridor_width": 0.25,
+            "uniform_hit_rate": 1.0
+          },
+          {
+            "corridor_width": 0.15,
+            "uniform_hit_rate": 0.84
+          },
+          {
+            "corridor_width": 0.08,
+            "uniform_hit_rate": 0.4
+          },
+          {
+            "corridor_width": 0.03,
+            "uniform_hit_rate": 0.1
+          }
+        ],
+        "radius_sweep": [
+          {
+            "obs_radius": 0.2,
+            "cspace_path_found": true,
+            "steps": 13
+          },
+          {
+            "obs_radius": 0.3,
+            "cspace_path_found": true,
+            "steps": 15
+          },
+          {
+            "obs_radius": 0.42,
+            "cspace_path_found": false,
+            "steps": 0
+          },
+          {
+            "obs_radius": 0.75,
+            "cspace_path_found": false,
+            "steps": 0
+          }
+        ]
+      },
+      "takeaway": "Straight-line 2D hand interpolation hits the obstacle at 10/21 waypoints, while C-space BFS finds a collision-free whole-arm path in 15 steps; uniform random sampling drops from 1.0 to 0.1 hit rate as corridor width narrows to 0.03."
+    },
+    {
+      "lab_id": "lab06_diffusion_policy_multimodal_actions",
+      "topic": "Diffusion Policy and Multimodal Action Generation",
+      "fundamental_limit": "information",
+      "metrics": {
+        "obstacle_radius": 0.35,
+        "mse_clearance_crossover_p": 0.71875,
+        "symmetric_50_50_mse_y": 0.0,
+        "symmetric_50_50_denoising_clear_rate": 1.0,
+        "mode_balance_sweep": [
+          {
+            "p_left": 0.5,
+            "mse_y": 0.0,
+            "mse_clears_obstacle": false,
+            "denoising_clear_rate": 1.0,
+            "denoising_mean_abs_y": 0.8
+          },
+          {
+            "p_left": 0.6,
+            "mse_y": 0.16,
+            "mse_clears_obstacle": false,
+            "denoising_clear_rate": 1.0,
+            "denoising_mean_abs_y": 0.8
+          },
+          {
+            "p_left": 0.7,
+            "mse_y": 0.32,
+            "mse_clears_obstacle": false,
+            "denoising_clear_rate": 1.0,
+            "denoising_mean_abs_y": 0.8
+          },
+          {
+            "p_left": 0.75,
+            "mse_y": 0.4,
+            "mse_clears_obstacle": true,
+            "denoising_clear_rate": 1.0,
+            "denoising_mean_abs_y": 0.8
+          },
+          {
+            "p_left": 0.85,
+            "mse_y": 0.56,
+            "mse_clears_obstacle": true,
+            "denoising_clear_rate": 1.0,
+            "denoising_mean_abs_y": 0.8
+          },
+          {
+            "p_left": 0.95,
+            "mse_y": 0.72,
+            "mse_clears_obstacle": true,
+            "denoising_clear_rate": 1.0,
+            "denoising_mean_abs_y": 0.8
+          }
+        ]
+      },
+      "takeaway": "At 50/50 split, MSE predicts y=0.0 dead-center into the obstacle (radius 0.35), only clearing above crossover p*=0.719; score-based denoising clears at 100% across all mode balances."
     }
   ]
 }
