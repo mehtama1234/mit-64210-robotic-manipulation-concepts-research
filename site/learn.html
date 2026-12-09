@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-theme="research-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mit-64210-robotic-manipulation-concepts-research — Signal-Desk Active Learning Workbench</title>
+<style>
+  :root {
+    --page: #faf7f2; --paper: #ffffff; --sand: #f2ece3; --ink: #1f1916; --muted: #655952;
+    --line: #e2d8cc; --line-strong: #c8bbae; --rust: #b54726; --espresso: #2c221e;
+    --on-espresso: #faf7f2; --selected-fill: rgba(181, 71, 38, 0.10); --radius: 10px;
+    --font-display: Georgia, "Iowan Old Style", serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  [data-theme="research-dark"] {
+    color-scheme: dark;
+    --page: #151210; --paper: #1e1916; --sand: #27201c; --ink: #f4ede4; --muted: #b0a398;
+    --line: #342b26; --line-strong: #4d4038; --rust: #e07a54; --espresso: #f4c2a3;
+    --on-espresso: #1c1512; --selected-fill: rgba(224, 122, 84, 0.14);
+  }
+  [data-theme="pitch"] {
+    color-scheme: light;
+    --page: #ffffff; --paper: #ffffff; --sand: #f6f4f0; --ink: #111111; --muted: #57534e;
+    --line: #e5e0d8; --line-strong: #1f1916; --rust: #a63d1e; --espresso: #111111;
+    --on-espresso: #ffffff; --selected-fill: rgba(166, 61, 30, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--page); line-height: 1.55; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--sand); border-bottom: 1.5px solid var(--line-strong); padding: 12px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { font: 600 1.05rem/1.2 var(--font-display); }
+  .brand small { display: block; font: 500 0.78rem/1.2 var(--font-mono); color: var(--muted); }
+  .themes { display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--paper); }
+  .themes button { border: 0; border-inline-start: 1px solid var(--line); background: transparent; color: var(--muted); padding: 6px 10px; font: 600 12px/1 var(--font-body); cursor: pointer; }
+  .themes button:first-child { border-inline-start: 0; }
+  .themes button[aria-pressed="true"] { background: var(--espresso); color: var(--on-espresso); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 64px; display: flex; flex-direction: column; gap: 18px; }
+  .panel { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .panel--accent { border-top: 4px solid var(--rust); }
+  .eyebrow { margin: 0; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); }
+  h1 { margin: 6px 0 4px; font: 600 clamp(1.5rem, 2.5vw, 2rem)/1.2 var(--font-display); }
+  h2 { margin: 4px 0 8px; font: 600 1.2rem/1.25 var(--font-display); }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .between { justify-content: space-between; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .pill[aria-pressed="true"] { background: var(--rust); border-color: var(--rust); color: #fff; }
+  .pill--tag { cursor: default; background: var(--sand); border-color: var(--line); font-family: var(--font-mono); font-size: 11px; }
+  input[type="search"] { flex: 1 1 220px; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--page); color: var(--ink); font: inherit; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .tab { padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--sand); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--espresso); border-color: var(--espresso); color: var(--on-espresso); }
+  .ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 10px 0 0; }
+  .ladder li { background: var(--page); border: 1px solid var(--line); border-top: 3px solid var(--rust); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+  .ladder b { display: block; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; color: var(--rust); margin-bottom: 4px; }
+  textarea { width: 100%; min-height: 76px; margin-top: 8px; padding: 10px; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--page); color: var(--ink); font-family: inherit; }
+  .rubric { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .rubric > div { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); font-size: 0.9rem; }
+  .labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
+  .metric { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); font: 500 11px/1.25 var(--font-mono); }
+  .metric b { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+  .bar { height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; margin-top: 8px; }
+  .bar > span { display: block; height: 100%; background: var(--rust); transition: width 180ms ease; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">mit-64210-robotic-manipulation-concepts-research<small>Signal-Desk OS · First-Principles Active Learning Workbench</small></div>
+  <div class="themes" role="group" aria-label="Color theme">
+    <button type="button" data-set-theme="research-dark" aria-pressed="true">Dark</button>
+    <button type="button" data-set-theme="research" aria-pressed="false">Paper</button>
+    <button type="button" data-set-theme="pitch" aria-pressed="false">Pitch</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel panel--accent">
+    <p class="eyebrow">Generated 2026-12-09 · Recall-first MML &amp; 5-Rung Why-Ladder</p>
+    <h1>mit-64210-robotic-manipulation-concepts-research — Active Learning Workbench</h1>
+    <div class="meta" id="summary-line">4 validated MML packets · 4 Zero-GPU labs · Press / to search</div>
+    <div class="bar" aria-label="Local mastery progress"><span id="mastery-bar" style="width:0%"></span></div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <input id="search" type="search" placeholder="Search concepts, plain answers, or mechanisms (press /)..." aria-label="Search concepts">
+      <div class="row" id="limit-pills"></div>
+    </div>
+  </section>
+  <div id="app"></div>
+  <section class="panel" id="labs-section" style="display:none">
+    <p class="eyebrow">Deterministic Zero-GPU verification labs</p>
+    <h2>Verified Simulation Results</h2>
+    <div class="labs-grid" id="labs-grid"></div>
+  </section>
+</main>
+<script>
+const DATA = {"domain_id": "mit-64210-robotic-manipulation-concepts-research", "packets": [{"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:force-closure-and-friction-cones", "kind": "domain_synthesis", "domain_id": "mit-64210-robotic-manipulation-concepts-research", "title": "Why Grasping Without Crushing Depends on Friction Cones Rather Than Raw Squeeze Force", "question_and_purpose": "Why does squeezing a slippery object harder sometimes make it shoot out of your fingers faster?", "prior_understanding": "unknown", "everyday_words": ["angle", "grip", "slip", "squeeze", "cone"], "layer_1_plain_answer": "Friction only holds sideways slip up to a fixed angle cone set by surface roughness. When fingers press at a steep slope outside that cone, every extra ounce of squeeze pushes the object sideways faster than grip can hold. Placing fingers on opposite faces inside the cone keeps the object locked without crushing it. If oil shrinks the cone, a safe dry grip will suddenly slip.", "why_ladder": {"what_changed": "Grasp planning models Coulomb friction cones at each finger contact and checks antipodal force closure—whether forces inside the cones can resist any external wrench.", "why_it_helps": "Aligning finger contacts so opposing normals sit inside each other's friction cones holds an object firmly without needing huge crushing forces that slip or break fragile objects.", "why_that_matters": "If a contact angle lies outside the friction cone, squeezing harder increases the sideways slipping force proportionally, shooting the object out of the hand.", "fundamental_limit": "boundary_constraint", "simple_picture": "Pinching a wet bar of soap near its tapered ends makes it shoot out faster the harder you squeeze, whereas placing fingers on two flat opposite faces lifts it effortlessly.", "disproof_test": "Oil the object's surface so the friction coefficient drops near zero: previously safe angled grasps immediately slip out regardless of how hard the gripper squeezes."}, "familiar_situation": {"example": "Trying to pick up a wet cherry tomato with smooth chopsticks from a steep angle versus gripping its widest opposite sides.", "what_analogy_does_not_preserve": "Human fingers deform softly around objects to create a contact patch that resists twisting, whereas rigid point-contact models ignore soft-pad twist resistance."}, "concepts": [{"word": "angle", "meaning": "The tilt between the finger push direction and the line joining the two fingers."}, {"word": "cone", "meaning": "The safe fan of push angles where surface grip can still stop sideways slide."}, {"word": "squeeze", "meaning": "The inward normal force applied by the gripper fingers."}], "relationships": ["Surface roughness sets the half-angle of the safe friction cone.", "Squeeze force outside the cone converts inward pinch directly into outward slip."], "mechanism": ["Find the surface normal and friction cone half-angle arctan(mu) at each finger contact.", "Check whether the line connecting the two contacts falls inside both friction cones.", "Apply moderate inward force once antipodal force closure holds."], "boundary": "If surface oil lowers mu so the contact angle exceeds arctan(mu), no amount of squeeze force can prevent ejection.", "precise_terms": [{"term": "Coulomb friction cone", "plain_anchor": "The geometric cone of safe push angles where surface grip prevents sliding."}, {"term": "Antipodal force closure", "plain_anchor": "A grasp where the line joining two contact points lies inside both friction cones so all disturbances are resisted."}], "evidence": {"source": "research/deep-surveys/force-closure-and-friction-cones.md", "source_sha256": "c03303fcbd638e6d357cd21d3a4adc81d8754da02c5f0a0e1f2eae263f29df7c", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Rigid point-contact Coulomb cones do not capture soft deformable finger patches that resist twisting."}, "challenge": "Could stronger motors save an angled pinch? No—higher normal force scales both the outward slide component and friction equally, so the net ejection force grows linearly.", "transfer": {"scenario": "A warehouse robot drops tapered cardboard cones whenever it increases gripper pinch force.", "question": "Why does raising pinch force fail, and what geometric change fixes the grasp?"}, "rubric": {"strong": "Explains that the taper angle exceeds the friction cone so higher squeeze increases ejection force, and fixes it via antipodal contact geometry or higher-friction pads.", "partial": "Notes the cone is too steep without explaining why higher pinch force worsens slip.", "misconception": "Assumes increasing gripper motor torque always prevents an object from slipping."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:icp-point-cloud-registration", "kind": "domain_synthesis", "domain_id": "mit-64210-robotic-manipulation-concepts-research", "title": "Why Alternating Nearest-Point Matching and Rigid Alignment Finds 3D Object Pose", "question_and_purpose": "How can a robot align a known 3D object shape to a messy cloud of depth-camera dots when it does not know which dot matches which corner?", "prior_understanding": "unknown", "everyday_words": ["dot", "guess", "pair", "snap", "stuck"], "layer_1_plain_answer": "Without knowing which camera dot matches which spot on the shape, solving pose directly is hard. Start from a rough guess, pair each dot with its closest model spot, and snap the shape cleanly onto those pairs. Repeating that two-step loop pulls the shape onto the dots. If the starting guess is turned far backward, nearest pairing gets stuck in a wrong trap.", "why_ladder": {"what_changed": "Iterative Closest Point (ICP) alternates between pairing each camera depth point with its nearest point on a 3D model and solving the exact closed-form rigid rotation and translation that aligns those pairs.", "why_it_helps": "Once correspondences are guessed, the optimal 3D rigid alignment has an exact fast SVD solution, monotonically shrinking alignment error at each iteration.", "why_that_matters": "A depth camera sees an unordered cloud of noisy 3D dots without knowing which dot belongs to the mug handle versus the rim.", "fundamental_limit": "information", "simple_picture": "Sliding a transparent cutout of a wrench over a dusty outline on a workbench by repeatedly nudging it toward the closest matching dust specks until it snaps into place.", "disproof_test": "If the initial pose guess is rotated 180 degrees backward on a symmetric-looking object, nearest-neighbor matching locks into a wrong local minimum and never flips around."}, "familiar_situation": {"example": "Fitting a jigsaw piece into a puzzle border by nudging it slightly until the nearest edges line up.", "what_analogy_does_not_preserve": "Jigsaw pieces give physical pushback when misaligned, whereas depth clouds have missing occluded backsides and background clutter that can pull nearest-point matches astray."}, "concepts": [{"word": "pair", "meaning": "Matching each observed depth dot to its nearest point on the known object model."}, {"word": "snap", "meaning": "Computing the exact rigid turn and shift that minimizes distance across current pairs."}, {"word": "stuck", "meaning": "Getting trapped in a flipped pose because nearest pairs only look locally."}], "relationships": ["Unknown point labels turn global pose estimation into a chicken-and-egg search.", "Alternating nearest-neighbor pairing and closed-form rigid alignment guarantees monotonic local progress."], "mechanism": ["Initialize the object model at a rough pose guess.", "Pair every observed depth point with its closest point on the transformed model.", "Solve the closed-form rigid transform via SVD and repeat until convergence."], "boundary": "Cluttered backgrounds and occluded backsides require outlier rejection (trimmed ICP or segmentation) before alignment.", "precise_terms": [{"term": "Iterative Closest Point (ICP)", "plain_anchor": "Alternating nearest-neighbor matching and closed-form rigid-body alignment to refine 3D pose."}, {"term": "SE(3) rigid transform", "plain_anchor": "A 3D rotation and translation that moves an object without stretching or bending it."}], "evidence": {"source": "research/deep-surveys/icp-point-cloud-registration.md", "source_sha256": "c26ef9b26c9de9ee2c70d6946a97892febf8bc2f0c344bc4c738418e3510b9f1", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Monotonic convergence of ICP only guarantees a local minimum, not global pose recovery from arbitrary initial angles."}, "challenge": "Does running more ICP iterations escape a 180-degree flipped initialization? No—once nearest neighbors pair with the wrong side, every step reinforces the flipped trap.", "transfer": {"scenario": "A self-driving lidar aligns two consecutive 3D street scans taken 100 ms apart to measure car motion.", "question": "Why does alternating nearest-point alignment work reliably at 10 Hz yet fail after a sudden 90-degree blind jump?"}, "rubric": {"strong": "Explains alternating correspondence plus closed-form rigid alignment, and identifies the local-minimum basin limit requiring good initialization or global features.", "partial": "Notes that 100 ms scans are closer together without explaining the correspondence-alignment loop.", "misconception": "Thinks ICP always finds the global 3D pose from any random starting angle."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:impedance-control-vs-stiff-position", "kind": "domain_synthesis", "domain_id": "mit-64210-robotic-manipulation-concepts-research", "title": "Why Acting Like a Soft Spring Beats Rigid Position Tracking During Contact", "question_and_purpose": "Why do rigid industrial robot arms snap pegs or dent tables when a hole is off by just two millimeters?", "prior_understanding": "unknown", "everyday_words": ["stiff", "spring", "bump", "force", "yield"], "layer_1_plain_answer": "A stiff arm tries to force its hand to an exact point no matter what sits in the way. When a camera is off by two millimeters and the hand hits a solid wall, a stiff controller cranks motor force until something breaks. Acting like a soft spring lets the hand yield gently on a bump and slide into place. In open air far from obstacles, stiff tracking works fine.", "why_ladder": {"what_changed": "Impedance control commands joint torques that make the robot hand behave like a programmable virtual spring-damper instead of enforcing rigid millimeter position targets.", "why_it_helps": "When the robot touches a stiff table or peg-hole wall with 2 mm of perception error, a virtual spring yields gently with bounded force instead of commanding infinite torque and jamming.", "why_that_matters": "Rigid position control over stiff physical contact turns tiny sensor uncertainty into destructive contact forces.", "fundamental_limit": "boundary_constraint", "simple_picture": "Wiping a chalkboard with a relaxed wrist that presses gently along the glass instead of locking your arm rigid like a steel battering ram.", "disproof_test": "Command a stiff position controller 3 mm inside a steel table: contact force spikes to the motor torque limit immediately, whereas a compliant spring caps force at stiffness times 3 mm."}, "familiar_situation": {"example": "Opening a sticky cabinet door by letting your hand follow the hinge arc rather than pulling in a rigid straight line.", "what_analogy_does_not_preserve": "Human arms have mechanical muscle compliance built into tendons, whereas electric robot arms synthesize compliance through high-rate torque feedback loops that can oscillate if delayed."}, "concepts": [{"word": "stiff", "meaning": "Resisting any tiny position error with maximum motor torque."}, {"word": "spring", "meaning": "A programmable force law where push grows gently with deflection."}, {"word": "yield", "meaning": "Giving way along a physical wall instead of fighting it."}], "relationships": ["High position stiffness multiplies tiny camera errors by wall stiffness into huge force spikes.", "Virtual spring-damper control caps contact force proportionally to deflection."], "mechanism": ["Measure end-effector pose error relative to a virtual equilibrium path.", "Compute bounded spring-damper wrench f = Kp (xd - x) - Kd v.", "Map wrench to joint torques via J^T f so contact force stays safe."], "boundary": "Virtual impedance requires low-latency torque sensing or backdrivable actuators; excessive loop delay causes contact chatter.", "precise_terms": [{"term": "Impedance control", "plain_anchor": "Controlling the spring-and-damper force response of a robot hand rather than forcing rigid coordinates."}, {"term": "Contact jamming", "plain_anchor": "Wedging caused when rigid position commands fight stiff physical geometry under small alignment errors."}], "evidence": {"source": "research/deep-surveys/impedance-control-vs-stiff-position.md", "source_sha256": "e5601bb35a9168c66afcc51a547fd9b904a0923883112d0dfc8274796c291cbe", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Low-stiffness impedance alone cannot guarantee stability if torque feedback loops have large communication delays."}, "challenge": "Would a higher-resolution motor encoder prevent jamming? No—even with zero encoder error, a 2 mm camera or fixture error still drives the arm into the wall.", "transfer": {"scenario": "A surgical robot inserts a probe into tissue that moves 2 mm with breathing.", "question": "Why is compliant force control safer than high-gain position tracking, and what hardware limit still matters?"}, "rubric": {"strong": "Explains that high-gain position control converts 2 mm motion uncertainty into huge contact force spikes, whereas impedance control caps force via programmable stiffness and damping.", "partial": "Says softer control is gentler without linking contact stiffness to perception/position error.", "misconception": "Thinks buying a more precise motor encoder eliminates contact jamming under environment uncertainty."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:jacobian-kinematic-singularities", "kind": "domain_synthesis", "domain_id": "mit-64210-robotic-manipulation-concepts-research", "title": "Why Straightening a Robot Elbow Destroys Freedom in One Direction", "question_and_purpose": "Why can asking a robot hand to move one slow centimeter suddenly make its elbow whip violently?", "prior_understanding": "unknown", "everyday_words": ["elbow", "straight", "speed", "whip", "cushion"], "layer_1_plain_answer": "When a robot arm stretches its elbow nearly straight, moving the hand even a tiny step outward requires huge joint turns. Dividing hand speed by that tiny leverage commands an explosive joint whip. Adding a small speed cushion trades one millimeter of tracking for smooth, safe motion. In the bent middle of its reach, leverage stays healthy and no whip occurs.", "why_ladder": {"what_changed": "Differential inverse kinematics maps desired hand velocity to joint velocities through the damped pseudoinverse of the arm's geometric Jacobian.", "why_it_helps": "Monitoring the smallest singular value of the Jacobian detects near-singular arm postures and damps joint speeds before commands blow up to infinity.", "why_that_matters": "When an arm fully extends its elbow, two joint axes align and the hand loses the physical ability to move outward, causing naive velocity inversion to command violent joint whips.", "fundamental_limit": "boundary_constraint", "simple_picture": "Extending your own arm completely straight at the elbow: you can swing your hand up or sideways, but you cannot push your hand straight forward another inch without moving your shoulder.", "disproof_test": "Command a tiny outward hand velocity near a fully straightened elbow using an undamped inverse Jacobian: commanded joint angular velocity explodes toward infinity."}, "familiar_situation": {"example": "Trying to pull a slack rope tight from the middle—the straighter the rope gets, the harder you must yank sideways to pull the ends one millimeter closer.", "what_analogy_does_not_preserve": "A rope only pulls in tension, whereas a multi-joint robot arm can hit internal singularities even inside its workspace when two rotary axes line up."}, "concepts": [{"word": "straight", "meaning": "An arm posture where the elbow is nearly fully extended and loses outward reach."}, {"word": "whip", "meaning": "A sudden, violent joint spin caused by dividing by near-zero leverage."}, {"word": "cushion", "meaning": "A small damping term that caps joint speed near singular postures."}], "relationships": ["Straightening the elbow shrinks outward hand leverage toward zero.", "Damping the velocity inverse caps joint speed at the cost of tiny tracking error."], "mechanism": ["Compute the geometric Jacobian J(q) relating joint velocities to hand velocity.", "Add damping lambda^2 I to J J^T before inverting.", "Command bounded joint velocities that smoothly decay along the lost direction."], "boundary": "Damped inverse kinematics is local; avoiding large obstacles or escaping deep singular traps still requires global motion planning.", "precise_terms": [{"term": "Kinematic singularity", "plain_anchor": "An arm posture where aligned joint axes lose a direction of motion and naive inverse velocity explodes."}, {"term": "Damped least-squares inverse kinematics", "plain_anchor": "Adding a small regularization cushion to the Jacobian inverse so joint speeds stay bounded near singularities."}], "evidence": {"source": "research/deep-surveys/jacobian-kinematic-singularities.md", "source_sha256": "55408ce1bea38b08218546204a03351a0ce57556e5f2c4e4f30a99804ecc5278", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Local damped kinematics does not plan global paths around obstacles or joint angle limits."}, "challenge": "Would a faster motor fix the whip? No—at an exact singularity, required joint speed is infinite, so any finite motor saturates and faults.", "transfer": {"scenario": "A camera crane arm smoothly tracks an actor until the boom passes directly overhead, where the pan motor suddenly spins wildly at max RPM.", "question": "What geometric event happened, and what controller change prevents the spin spike?"}, "rubric": {"strong": "Identifies the overhead kinematic singularity (loss of rank in velocity mapping) and fixes it with damped least-squares velocity control or planning away from the singular axis.", "partial": "Notes overhead tracking is awkward for a pan-tilt rig without naming velocity blow-up or damped inversion.", "misconception": "Thinks upgrading to a faster pan motor eliminates the singularity."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}], "labs": [{"lab_id": "lab01_force_closure_and_friction_cones", "topic": "Force Closure and Friction Cones", "fundamental_limit": "boundary_constraint", "metrics": {"dry_cone_half_angle_deg": 26.57, "oiled_cone_half_angle_deg": 5.71, "eject_15deg_10N": 0.0, "eject_15deg_100N": 0.0, "eject_35deg_10N": 1.64, "eject_35deg_100N": 16.4, "eject_15deg_oiled_50N": 8.111}, "takeaway": "Inside the 26.6-deg dry friction cone, 15-deg contacts hold at 0 N ejection; at 35 deg outside the cone, 10x squeeze multiplies ejection force 10x (1.64 N -> 16.40 N)."}, {"lab_id": "lab02_jacobian_kinematic_singularities", "topic": "Jacobian Kinematic Singularities", "fundamental_limit": "boundary_constraint", "metrics": {"bent_45deg_undamped_qdot": 2.613, "near_straight_0_5deg_undamped_qdot": 256.23, "near_straight_0_5deg_damped_qdot": 1.552, "damped_tracking_error": 0.9939, "speed_reduction_factor": 165.1}, "takeaway": "At 0.5 deg from a straight elbow, undamped IK commands 256.2 rad/s; a 0.05 damping cushion caps joint speed to 1.55 rad/s."}, {"lab_id": "lab03_impedance_control_vs_stiff_position", "topic": "Impedance Control vs. Stiff Position Tracking", "fundamental_limit": "boundary_constraint", "metrics": {"perception_offset_mm": 2.0, "stiff_contact_force_N": 50.0, "compliant_contact_force_N": 0.99, "force_reduction_ratio": 50.5, "free_space_error_mm": 0.0}, "takeaway": "Under a 2 mm camera offset against a stiff wall, rigid position control spikes to 50.0 N, while 500 N/m impedance control caps force at 0.99 N (50.5x lower)."}, {"lab_id": "lab04_icp_point_cloud_registration", "topic": "ICP Point Cloud Registration", "fundamental_limit": "information", "metrics": {"init_15deg_rmse": 0.0, "init_165deg_rmse": 1.9101, "converged_from_15deg": true, "trapped_from_165deg": true}, "takeaway": "From a 15-deg initial guess, ICP snaps to RMSE=0.000000; from 165 deg, nearest-neighbor pairing locks into a flipped local trap (RMSE=1.910)."}]};
+const STORE_KEY = "signal-desk.learn." + DATA.domain_id;
+const THEME_KEY = "signal-desk.theme.v1";
+const LIMITS = ["information","waiting_or_movement","feedback_or_delay","sample_support","boundary_constraint","incentive_or_proxy_gap"];
+let activeLimit = "all";
+let query = "";
+let mastery = {};
+try { mastery = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { mastery = {}; }
+
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setTheme === t)));
+  try { localStorage.setItem(THEME_KEY, t); } catch {}
+}
+try { const saved = localStorage.getItem(THEME_KEY); if (saved) applyTheme(saved); } catch {}
+document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
+
+const searchEl = document.getElementById("search");
+searchEl.addEventListener("input", () => { query = searchEl.value.trim().toLowerCase(); render(); });
+window.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchEl && document.activeElement.tagName !== "TEXTAREA") {
+    e.preventDefault(); searchEl.focus();
+  }
+});
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+}
+
+function updateMasteryUI() {
+  const total = DATA.packets.length || 1;
+  const strong = Object.values(mastery).filter(v => v === "strong").length;
+  const graded = Object.keys(mastery).length;
+  document.getElementById("mastery-bar").style.width = Math.round((strong / total) * 100) + "%";
+  document.getElementById("summary-line").textContent =
+    `${DATA.packets.length} validated MML packets · ${DATA.labs.length} Zero-GPU labs · ${strong} strong / ${graded} self-graded`;
+}
+
+function renderLimitPills() {
+  const host = document.getElementById("limit-pills");
+  host.innerHTML = "";
+  const counts = {};
+  DATA.packets.forEach(p => { const l = (p.why_ladder || {}).fundamental_limit || "boundary_constraint"; counts[l] = (counts[l] || 0) + 1; });
+  const mk = (id, label) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pill"; btn.textContent = label;
+    btn.setAttribute("aria-pressed", String(activeLimit === id));
+    btn.onclick = () => { activeLimit = id; renderLimitPills(); render(); };
+    host.appendChild(btn);
+  };
+  mk("all", `All (${DATA.packets.length})`);
+  LIMITS.forEach(l => { if (counts[l]) mk(l, `${l.replace(/_/g," ")} (${counts[l]})`); });
+}
+
+function render() {
+  updateMasteryUI();
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  const list = DATA.packets.filter(p => {
+    const wl = p.why_ladder || {};
+    if (activeLimit !== "all" && wl.fundamental_limit !== activeLimit) return false;
+    if (!query) return true;
+    return [p.title, p.question_and_purpose, p.layer_1_plain_answer, wl.what_changed].join(" ").toLowerCase().includes(query);
+  });
+  if (!list.length) {
+    app.innerHTML = '<div class="panel">No matching validated MML packets.</div>';
+    return;
+  }
+  list.forEach((p, idx) => {
+    const wl = p.why_ladder || {};
+    const fam = p.familiar_situation || {};
+    const tr = p.transfer || {};
+    const rb = p.rubric || {};
+    const rev = p.revision_data || {};
+    const id = p.id || p.title || String(idx);
+    const card = document.createElement("article");
+    card.className = "panel";
+    card.style.marginBottom = "14px";
+    card.innerHTML = `
+      <div class="row between">
+        <div class="row">
+          <span class="pill pill--tag">${esc(wl.fundamental_limit || "limit")}</span>
+          <span class="pill pill--tag">${esc(rev.review_status || "draft_awaiting_meaning_review")}</span>
+          ${mastery[id] ? `<span class="pill pill--tag">Self-grade: ${esc(mastery[id])}</span>` : ""}
+        </div>
+        <span class="meta">#${idx + 1}</span>
+      </div>
+      <h2>${esc(p.title || p.id)}</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab" data-tab="l1" aria-selected="true">Layer 1 · Everyday Words &amp; 5-Rung Ladder</button>
+        <button type="button" role="tab" class="tab" data-tab="l2" aria-selected="false">Layer 2 · Analogy &amp; Transfer Check</button>
+        <button type="button" role="tab" class="tab" data-tab="l3" aria-selected="false">Layer 3 · Formal &amp; Provenance</button>
+      </div>
+      <div data-pane="l1">
+        <p><strong>Puzzle:</strong> ${esc(p.question_and_purpose || "")}</p>
+        <p>${esc(p.layer_1_plain_answer || "")}</p>
+        <ol class="ladder">
+          <li><b>1 · What changed</b>${esc(wl.what_changed || "")}</li>
+          <li><b>2 · Why it helps</b>${esc(wl.why_it_helps || "")}</li>
+          <li><b>3 · Why that matters</b>${esc(wl.why_that_matters || "")}</li>
+          <li><b>4 · Simple picture</b>${esc(wl.simple_picture || "")}</li>
+          <li><b>5 · Disproof test</b>${esc(wl.disproof_test || "")}</li>
+        </ol>
+      </div>
+      <div data-pane="l2" style="display:none">
+        <p><strong>Familiar analogy:</strong> ${esc(fam.example || "")}</p>
+        <p><strong>Where the analogy breaks:</strong> ${esc(fam.what_analogy_does_not_preserve || "")}</p>
+        <p><strong>Transfer scenario:</strong> ${esc(tr.scenario || "")}<br><em>${esc(tr.question || "")}</em></p>
+        <textarea placeholder="Write your plain-language transfer answer before revealing the rubric..."></textarea>
+        <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Reveal Strong / Partial / Misconception Rubric</summary>
+          <div class="rubric">
+            <div><strong>Strong:</strong> ${esc(rb.strong || "")}</div>
+            <div><strong>Partial:</strong> ${esc(rb.partial || "")}</div>
+            <div><strong>Misconception:</strong> ${esc(rb.misconception || "")}</div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <span class="meta">Self-grade:</span>
+            <button type="button" class="pill" data-grade="strong">Strong</button>
+            <button type="button" class="pill" data-grade="partial">Partial</button>
+            <button type="button" class="pill" data-grade="review">Review again</button>
+          </div>
+        </details>
+      </div>
+      <div data-pane="l3" style="display:none">
+        <p><strong>Precise terms:</strong> ${esc(JSON.stringify(p.precise_terms || []))}</p>
+        <p class="meta"><strong>Claims allowed:</strong> ${esc(rev.claims_allowed === true ? "true" : "false")}</p>
+      </div>`;
+    card.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.tab;
+        card.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+        card.querySelectorAll("[data-pane]").forEach(pane => { pane.style.display = pane.dataset.pane === t ? "" : "none"; });
+      };
+    });
+    card.querySelectorAll("[data-grade]").forEach(btn => {
+      btn.onclick = () => {
+        mastery[id] = btn.dataset.grade;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(mastery)); } catch {}
+        render();
+      };
+    });
+    app.appendChild(card);
+  });
+}
+
+if (DATA.labs && DATA.labs.length) {
+  document.getElementById("labs-section").style.display = "";
+  const grid = document.getElementById("labs-grid");
+  DATA.labs.forEach(lab => {
+    const div = document.createElement("div");
+    div.className = "panel";
+    const metrics = Object.entries(lab.metrics || {}).slice(0, 6).map(([k, v]) =>
+      `<div class="metric">${esc(k.replace(/_/g," "))}<b>${esc(v)}</b></div>`).join("");
+    div.innerHTML = `<span class="pill pill--tag">${esc(lab.fundamental_limit || "lab")}</span><h3 style="margin:6px 0 4px">${esc(lab.topic || lab.lab_id)}</h3><div class="meta">${esc(lab.lab_id || "")}</div><div class="metric-grid">${metrics}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+renderLimitPills();
+render();
+</script>
+</body>
+</html>

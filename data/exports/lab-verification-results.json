@@ -1,0 +1,58 @@
+{
+  "domain_id": "mit-64210-robotic-manipulation-concepts-research",
+  "labs": [
+    {
+      "lab_id": "lab01_force_closure_and_friction_cones",
+      "topic": "Force Closure and Friction Cones",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "dry_cone_half_angle_deg": 26.57,
+        "oiled_cone_half_angle_deg": 5.71,
+        "eject_15deg_10N": 0.0,
+        "eject_15deg_100N": 0.0,
+        "eject_35deg_10N": 1.64,
+        "eject_35deg_100N": 16.4,
+        "eject_15deg_oiled_50N": 8.111
+      },
+      "takeaway": "Inside the 26.6-deg dry friction cone, 15-deg contacts hold at 0 N ejection; at 35 deg outside the cone, 10x squeeze multiplies ejection force 10x (1.64 N -> 16.40 N)."
+    },
+    {
+      "lab_id": "lab02_jacobian_kinematic_singularities",
+      "topic": "Jacobian Kinematic Singularities",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "bent_45deg_undamped_qdot": 2.613,
+        "near_straight_0_5deg_undamped_qdot": 256.23,
+        "near_straight_0_5deg_damped_qdot": 1.552,
+        "damped_tracking_error": 0.9939,
+        "speed_reduction_factor": 165.1
+      },
+      "takeaway": "At 0.5 deg from a straight elbow, undamped IK commands 256.2 rad/s; a 0.05 damping cushion caps joint speed to 1.55 rad/s."
+    },
+    {
+      "lab_id": "lab03_impedance_control_vs_stiff_position",
+      "topic": "Impedance Control vs. Stiff Position Tracking",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "perception_offset_mm": 2.0,
+        "stiff_contact_force_N": 50.0,
+        "compliant_contact_force_N": 0.99,
+        "force_reduction_ratio": 50.5,
+        "free_space_error_mm": 0.0
+      },
+      "takeaway": "Under a 2 mm camera offset against a stiff wall, rigid position control spikes to 50.0 N, while 500 N/m impedance control caps force at 0.99 N (50.5x lower)."
+    },
+    {
+      "lab_id": "lab04_icp_point_cloud_registration",
+      "topic": "ICP Point Cloud Registration",
+      "fundamental_limit": "information",
+      "metrics": {
+        "init_15deg_rmse": 0.0,
+        "init_165deg_rmse": 1.9101,
+        "converged_from_15deg": true,
+        "trapped_from_165deg": true
+      },
+      "takeaway": "From a 15-deg initial guess, ICP snaps to RMSE=0.000000; from 165 deg, nearest-neighbor pairing locks into a flipped local trap (RMSE=1.910)."
+    }
+  ]
+}

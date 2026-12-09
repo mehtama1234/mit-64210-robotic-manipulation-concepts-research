@@ -1,0 +1,84 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:force-closure-and-friction-cones",
+  "kind": "domain_synthesis",
+  "domain_id": "mit-64210-robotic-manipulation-concepts-research",
+  "title": "Why Grasping Without Crushing Depends on Friction Cones Rather Than Raw Squeeze Force",
+  "question_and_purpose": "Why does squeezing a slippery object harder sometimes make it shoot out of your fingers faster?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "angle",
+    "grip",
+    "slip",
+    "squeeze",
+    "cone"
+  ],
+  "layer_1_plain_answer": "Friction only holds sideways slip up to a fixed angle cone set by surface roughness. When fingers press at a steep slope outside that cone, every extra ounce of squeeze pushes the object sideways faster than grip can hold. Placing fingers on opposite faces inside the cone keeps the object locked without crushing it. If oil shrinks the cone, a safe dry grip will suddenly slip.",
+  "why_ladder": {
+    "what_changed": "Grasp planning models Coulomb friction cones at each finger contact and checks antipodal force closure—whether forces inside the cones can resist any external wrench.",
+    "why_it_helps": "Aligning finger contacts so opposing normals sit inside each other's friction cones holds an object firmly without needing huge crushing forces that slip or break fragile objects.",
+    "why_that_matters": "If a contact angle lies outside the friction cone, squeezing harder increases the sideways slipping force proportionally, shooting the object out of the hand.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Pinching a wet bar of soap near its tapered ends makes it shoot out faster the harder you squeeze, whereas placing fingers on two flat opposite faces lifts it effortlessly.",
+    "disproof_test": "Oil the object's surface so the friction coefficient drops near zero: previously safe angled grasps immediately slip out regardless of how hard the gripper squeezes."
+  },
+  "familiar_situation": {
+    "example": "Trying to pick up a wet cherry tomato with smooth chopsticks from a steep angle versus gripping its widest opposite sides.",
+    "what_analogy_does_not_preserve": "Human fingers deform softly around objects to create a contact patch that resists twisting, whereas rigid point-contact models ignore soft-pad twist resistance."
+  },
+  "concepts": [
+    {
+      "word": "angle",
+      "meaning": "The tilt between the finger push direction and the line joining the two fingers."
+    },
+    {
+      "word": "cone",
+      "meaning": "The safe fan of push angles where surface grip can still stop sideways slide."
+    },
+    {
+      "word": "squeeze",
+      "meaning": "The inward normal force applied by the gripper fingers."
+    }
+  ],
+  "relationships": [
+    "Surface roughness sets the half-angle of the safe friction cone.",
+    "Squeeze force outside the cone converts inward pinch directly into outward slip."
+  ],
+  "mechanism": [
+    "Find the surface normal and friction cone half-angle arctan(mu) at each finger contact.",
+    "Check whether the line connecting the two contacts falls inside both friction cones.",
+    "Apply moderate inward force once antipodal force closure holds."
+  ],
+  "boundary": "If surface oil lowers mu so the contact angle exceeds arctan(mu), no amount of squeeze force can prevent ejection.",
+  "precise_terms": [
+    {
+      "term": "Coulomb friction cone",
+      "plain_anchor": "The geometric cone of safe push angles where surface grip prevents sliding."
+    },
+    {
+      "term": "Antipodal force closure",
+      "plain_anchor": "A grasp where the line joining two contact points lies inside both friction cones so all disturbances are resisted."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/force-closure-and-friction-cones.md",
+    "source_sha256": "c03303fcbd638e6d357cd21d3a4adc81d8754da02c5f0a0e1f2eae263f29df7c",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Rigid point-contact Coulomb cones do not capture soft deformable finger patches that resist twisting."
+  },
+  "challenge": "Could stronger motors save an angled pinch? No—higher normal force scales both the outward slide component and friction equally, so the net ejection force grows linearly.",
+  "transfer": {
+    "scenario": "A warehouse robot drops tapered cardboard cones whenever it increases gripper pinch force.",
+    "question": "Why does raising pinch force fail, and what geometric change fixes the grasp?"
+  },
+  "rubric": {
+    "strong": "Explains that the taper angle exceeds the friction cone so higher squeeze increases ejection force, and fixes it via antipodal contact geometry or higher-friction pads.",
+    "partial": "Notes the cone is too steep without explaining why higher pinch force worsens slip.",
+    "misconception": "Assumes increasing gripper motor torque always prevents an object from slipping."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

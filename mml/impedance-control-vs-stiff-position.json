@@ -1,0 +1,84 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:impedance-control-vs-stiff-position",
+  "kind": "domain_synthesis",
+  "domain_id": "mit-64210-robotic-manipulation-concepts-research",
+  "title": "Why Acting Like a Soft Spring Beats Rigid Position Tracking During Contact",
+  "question_and_purpose": "Why do rigid industrial robot arms snap pegs or dent tables when a hole is off by just two millimeters?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "stiff",
+    "spring",
+    "bump",
+    "force",
+    "yield"
+  ],
+  "layer_1_plain_answer": "A stiff arm tries to force its hand to an exact point no matter what sits in the way. When a camera is off by two millimeters and the hand hits a solid wall, a stiff controller cranks motor force until something breaks. Acting like a soft spring lets the hand yield gently on a bump and slide into place. In open air far from obstacles, stiff tracking works fine.",
+  "why_ladder": {
+    "what_changed": "Impedance control commands joint torques that make the robot hand behave like a programmable virtual spring-damper instead of enforcing rigid millimeter position targets.",
+    "why_it_helps": "When the robot touches a stiff table or peg-hole wall with 2 mm of perception error, a virtual spring yields gently with bounded force instead of commanding infinite torque and jamming.",
+    "why_that_matters": "Rigid position control over stiff physical contact turns tiny sensor uncertainty into destructive contact forces.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Wiping a chalkboard with a relaxed wrist that presses gently along the glass instead of locking your arm rigid like a steel battering ram.",
+    "disproof_test": "Command a stiff position controller 3 mm inside a steel table: contact force spikes to the motor torque limit immediately, whereas a compliant spring caps force at stiffness times 3 mm."
+  },
+  "familiar_situation": {
+    "example": "Opening a sticky cabinet door by letting your hand follow the hinge arc rather than pulling in a rigid straight line.",
+    "what_analogy_does_not_preserve": "Human arms have mechanical muscle compliance built into tendons, whereas electric robot arms synthesize compliance through high-rate torque feedback loops that can oscillate if delayed."
+  },
+  "concepts": [
+    {
+      "word": "stiff",
+      "meaning": "Resisting any tiny position error with maximum motor torque."
+    },
+    {
+      "word": "spring",
+      "meaning": "A programmable force law where push grows gently with deflection."
+    },
+    {
+      "word": "yield",
+      "meaning": "Giving way along a physical wall instead of fighting it."
+    }
+  ],
+  "relationships": [
+    "High position stiffness multiplies tiny camera errors by wall stiffness into huge force spikes.",
+    "Virtual spring-damper control caps contact force proportionally to deflection."
+  ],
+  "mechanism": [
+    "Measure end-effector pose error relative to a virtual equilibrium path.",
+    "Compute bounded spring-damper wrench f = Kp (xd - x) - Kd v.",
+    "Map wrench to joint torques via J^T f so contact force stays safe."
+  ],
+  "boundary": "Virtual impedance requires low-latency torque sensing or backdrivable actuators; excessive loop delay causes contact chatter.",
+  "precise_terms": [
+    {
+      "term": "Impedance control",
+      "plain_anchor": "Controlling the spring-and-damper force response of a robot hand rather than forcing rigid coordinates."
+    },
+    {
+      "term": "Contact jamming",
+      "plain_anchor": "Wedging caused when rigid position commands fight stiff physical geometry under small alignment errors."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/impedance-control-vs-stiff-position.md",
+    "source_sha256": "e5601bb35a9168c66afcc51a547fd9b904a0923883112d0dfc8274796c291cbe",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Low-stiffness impedance alone cannot guarantee stability if torque feedback loops have large communication delays."
+  },
+  "challenge": "Would a higher-resolution motor encoder prevent jamming? No—even with zero encoder error, a 2 mm camera or fixture error still drives the arm into the wall.",
+  "transfer": {
+    "scenario": "A surgical robot inserts a probe into tissue that moves 2 mm with breathing.",
+    "question": "Why is compliant force control safer than high-gain position tracking, and what hardware limit still matters?"
+  },
+  "rubric": {
+    "strong": "Explains that high-gain position control converts 2 mm motion uncertainty into huge contact force spikes, whereas impedance control caps force via programmable stiffness and damping.",
+    "partial": "Says softer control is gentler without linking contact stiffness to perception/position error.",
+    "misconception": "Thinks buying a more precise motor encoder eliminates contact jamming under environment uncertainty."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

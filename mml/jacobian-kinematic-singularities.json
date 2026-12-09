@@ -1,0 +1,84 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:jacobian-kinematic-singularities",
+  "kind": "domain_synthesis",
+  "domain_id": "mit-64210-robotic-manipulation-concepts-research",
+  "title": "Why Straightening a Robot Elbow Destroys Freedom in One Direction",
+  "question_and_purpose": "Why can asking a robot hand to move one slow centimeter suddenly make its elbow whip violently?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "elbow",
+    "straight",
+    "speed",
+    "whip",
+    "cushion"
+  ],
+  "layer_1_plain_answer": "When a robot arm stretches its elbow nearly straight, moving the hand even a tiny step outward requires huge joint turns. Dividing hand speed by that tiny leverage commands an explosive joint whip. Adding a small speed cushion trades one millimeter of tracking for smooth, safe motion. In the bent middle of its reach, leverage stays healthy and no whip occurs.",
+  "why_ladder": {
+    "what_changed": "Differential inverse kinematics maps desired hand velocity to joint velocities through the damped pseudoinverse of the arm's geometric Jacobian.",
+    "why_it_helps": "Monitoring the smallest singular value of the Jacobian detects near-singular arm postures and damps joint speeds before commands blow up to infinity.",
+    "why_that_matters": "When an arm fully extends its elbow, two joint axes align and the hand loses the physical ability to move outward, causing naive velocity inversion to command violent joint whips.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Extending your own arm completely straight at the elbow: you can swing your hand up or sideways, but you cannot push your hand straight forward another inch without moving your shoulder.",
+    "disproof_test": "Command a tiny outward hand velocity near a fully straightened elbow using an undamped inverse Jacobian: commanded joint angular velocity explodes toward infinity."
+  },
+  "familiar_situation": {
+    "example": "Trying to pull a slack rope tight from the middle—the straighter the rope gets, the harder you must yank sideways to pull the ends one millimeter closer.",
+    "what_analogy_does_not_preserve": "A rope only pulls in tension, whereas a multi-joint robot arm can hit internal singularities even inside its workspace when two rotary axes line up."
+  },
+  "concepts": [
+    {
+      "word": "straight",
+      "meaning": "An arm posture where the elbow is nearly fully extended and loses outward reach."
+    },
+    {
+      "word": "whip",
+      "meaning": "A sudden, violent joint spin caused by dividing by near-zero leverage."
+    },
+    {
+      "word": "cushion",
+      "meaning": "A small damping term that caps joint speed near singular postures."
+    }
+  ],
+  "relationships": [
+    "Straightening the elbow shrinks outward hand leverage toward zero.",
+    "Damping the velocity inverse caps joint speed at the cost of tiny tracking error."
+  ],
+  "mechanism": [
+    "Compute the geometric Jacobian J(q) relating joint velocities to hand velocity.",
+    "Add damping lambda^2 I to J J^T before inverting.",
+    "Command bounded joint velocities that smoothly decay along the lost direction."
+  ],
+  "boundary": "Damped inverse kinematics is local; avoiding large obstacles or escaping deep singular traps still requires global motion planning.",
+  "precise_terms": [
+    {
+      "term": "Kinematic singularity",
+      "plain_anchor": "An arm posture where aligned joint axes lose a direction of motion and naive inverse velocity explodes."
+    },
+    {
+      "term": "Damped least-squares inverse kinematics",
+      "plain_anchor": "Adding a small regularization cushion to the Jacobian inverse so joint speeds stay bounded near singularities."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/jacobian-kinematic-singularities.md",
+    "source_sha256": "55408ce1bea38b08218546204a03351a0ce57556e5f2c4e4f30a99804ecc5278",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Local damped kinematics does not plan global paths around obstacles or joint angle limits."
+  },
+  "challenge": "Would a faster motor fix the whip? No—at an exact singularity, required joint speed is infinite, so any finite motor saturates and faults.",
+  "transfer": {
+    "scenario": "A camera crane arm smoothly tracks an actor until the boom passes directly overhead, where the pan motor suddenly spins wildly at max RPM.",
+    "question": "What geometric event happened, and what controller change prevents the spin spike?"
+  },
+  "rubric": {
+    "strong": "Identifies the overhead kinematic singularity (loss of rank in velocity mapping) and fixes it with damped least-squares velocity control or planning away from the singular axis.",
+    "partial": "Notes overhead tracking is awkward for a pan-tilt rig without naming velocity blow-up or damped inversion.",
+    "misconception": "Thinks upgrading to a faster pan motor eliminates the singularity."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

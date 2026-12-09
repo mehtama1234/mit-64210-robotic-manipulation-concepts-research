@@ -1,0 +1,84 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:icp-point-cloud-registration",
+  "kind": "domain_synthesis",
+  "domain_id": "mit-64210-robotic-manipulation-concepts-research",
+  "title": "Why Alternating Nearest-Point Matching and Rigid Alignment Finds 3D Object Pose",
+  "question_and_purpose": "How can a robot align a known 3D object shape to a messy cloud of depth-camera dots when it does not know which dot matches which corner?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "dot",
+    "guess",
+    "pair",
+    "snap",
+    "stuck"
+  ],
+  "layer_1_plain_answer": "Without knowing which camera dot matches which spot on the shape, solving pose directly is hard. Start from a rough guess, pair each dot with its closest model spot, and snap the shape cleanly onto those pairs. Repeating that two-step loop pulls the shape onto the dots. If the starting guess is turned far backward, nearest pairing gets stuck in a wrong trap.",
+  "why_ladder": {
+    "what_changed": "Iterative Closest Point (ICP) alternates between pairing each camera depth point with its nearest point on a 3D model and solving the exact closed-form rigid rotation and translation that aligns those pairs.",
+    "why_it_helps": "Once correspondences are guessed, the optimal 3D rigid alignment has an exact fast SVD solution, monotonically shrinking alignment error at each iteration.",
+    "why_that_matters": "A depth camera sees an unordered cloud of noisy 3D dots without knowing which dot belongs to the mug handle versus the rim.",
+    "fundamental_limit": "information",
+    "simple_picture": "Sliding a transparent cutout of a wrench over a dusty outline on a workbench by repeatedly nudging it toward the closest matching dust specks until it snaps into place.",
+    "disproof_test": "If the initial pose guess is rotated 180 degrees backward on a symmetric-looking object, nearest-neighbor matching locks into a wrong local minimum and never flips around."
+  },
+  "familiar_situation": {
+    "example": "Fitting a jigsaw piece into a puzzle border by nudging it slightly until the nearest edges line up.",
+    "what_analogy_does_not_preserve": "Jigsaw pieces give physical pushback when misaligned, whereas depth clouds have missing occluded backsides and background clutter that can pull nearest-point matches astray."
+  },
+  "concepts": [
+    {
+      "word": "pair",
+      "meaning": "Matching each observed depth dot to its nearest point on the known object model."
+    },
+    {
+      "word": "snap",
+      "meaning": "Computing the exact rigid turn and shift that minimizes distance across current pairs."
+    },
+    {
+      "word": "stuck",
+      "meaning": "Getting trapped in a flipped pose because nearest pairs only look locally."
+    }
+  ],
+  "relationships": [
+    "Unknown point labels turn global pose estimation into a chicken-and-egg search.",
+    "Alternating nearest-neighbor pairing and closed-form rigid alignment guarantees monotonic local progress."
+  ],
+  "mechanism": [
+    "Initialize the object model at a rough pose guess.",
+    "Pair every observed depth point with its closest point on the transformed model.",
+    "Solve the closed-form rigid transform via SVD and repeat until convergence."
+  ],
+  "boundary": "Cluttered backgrounds and occluded backsides require outlier rejection (trimmed ICP or segmentation) before alignment.",
+  "precise_terms": [
+    {
+      "term": "Iterative Closest Point (ICP)",
+      "plain_anchor": "Alternating nearest-neighbor matching and closed-form rigid-body alignment to refine 3D pose."
+    },
+    {
+      "term": "SE(3) rigid transform",
+      "plain_anchor": "A 3D rotation and translation that moves an object without stretching or bending it."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/icp-point-cloud-registration.md",
+    "source_sha256": "c26ef9b26c9de9ee2c70d6946a97892febf8bc2f0c344bc4c738418e3510b9f1",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Monotonic convergence of ICP only guarantees a local minimum, not global pose recovery from arbitrary initial angles."
+  },
+  "challenge": "Does running more ICP iterations escape a 180-degree flipped initialization? No—once nearest neighbors pair with the wrong side, every step reinforces the flipped trap.",
+  "transfer": {
+    "scenario": "A self-driving lidar aligns two consecutive 3D street scans taken 100 ms apart to measure car motion.",
+    "question": "Why does alternating nearest-point alignment work reliably at 10 Hz yet fail after a sudden 90-degree blind jump?"
+  },
+  "rubric": {
+    "strong": "Explains alternating correspondence plus closed-form rigid alignment, and identifies the local-minimum basin limit requiring good initialization or global features.",
+    "partial": "Notes that 100 ms scans are closer together without explaining the correspondence-alignment loop.",
+    "misconception": "Thinks ICP always finds the global 3D pose from any random starting angle."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
