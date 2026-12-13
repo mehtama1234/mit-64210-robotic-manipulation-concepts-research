@@ -5,7 +5,7 @@
 ## Layer 1 — Everyday Puzzle & Plain Answer
 **Puzzle:** Why can asking a robot hand to move one slow centimeter suddenly make its elbow whip violently?
 
-When a robot arm stretches its elbow nearly straight, moving the hand even a tiny step outward requires huge joint turns. Dividing hand speed by that tiny leverage commands an explosive joint whip. Adding a small speed cushion trades one millimeter of tracking for smooth, safe motion. In the bent middle of its reach, leverage stays healthy and no whip occurs.
+When a robot arm stretches its elbow nearly straight, moving the hand even a tiny step outward requires huge joint turns. Dividing hand speed by that tiny outward reach commands an explosive joint whip. Adding a small speed cushion trades one millimeter of tracking for smooth, safe motion. In the bent middle of its reach, outward motion stays healthy and no whip occurs.
 
 ## 5-Rung Why-Ladder (Fundamental Limit: `boundary_constraint`)
 1. **What changed:** Differential inverse kinematics maps desired hand velocity to joint velocities through the damped pseudoinverse of the arm's geometric Jacobian.

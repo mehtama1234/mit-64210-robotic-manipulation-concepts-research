@@ -22,8 +22,8 @@
 
 - **Everyday words:** `elbow`, `straight`, `speed`, `whip`, `cushion`
 - **Question & purpose:** Why can asking a robot hand to move one slow centimeter suddenly make its elbow whip violently?
-- **Plain answer:** When a robot arm stretches its elbow nearly straight, moving the hand even a tiny step outward requires huge joint angles. A naive controller that divides hand speed by that tiny leverage commands an explosive joint whip. Adding a small damping cushion trades a millimeter of tracking accuracy to keep joint speed smooth and safe.
-- **Answer-changing condition:** In the comfortable middle of the arm's reach with a bent elbow, leverage is healthy in every direction and no whip occurs.
+- **Plain answer:** When a robot arm stretches its elbow nearly straight, moving the hand even a tiny step outward requires huge joint angles. A naive controller that divides hand speed by that tiny outward reach commands an explosive joint whip. Adding a small damping cushion trades a millimeter of tracking accuracy to keep joint speed smooth and safe.
+- **Answer-changing condition:** In the comfortable middle of the arm's reach with a bent elbow, reach is healthy in every direction and no whip occurs.
 
 ## MML Layer 2 — Analogy, Boundary & Transfer
 

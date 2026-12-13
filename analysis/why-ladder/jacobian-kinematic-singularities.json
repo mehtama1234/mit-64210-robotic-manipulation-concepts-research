@@ -24,8 +24,8 @@
       "whip",
       "cushion"
     ],
-    "layer_1_plain_answer": "When a robot arm stretches its elbow nearly straight, moving the hand even a tiny step outward requires huge joint angles. A naive controller that divides hand speed by that tiny leverage commands an explosive joint whip. Adding a small damping cushion trades a millimeter of tracking accuracy to keep joint speed smooth and safe.",
-    "answer_changing_condition": "In the comfortable middle of the arm's reach with a bent elbow, leverage is healthy in every direction and no whip occurs.",
+    "layer_1_plain_answer": "When a robot arm stretches its elbow nearly straight, moving the hand even a tiny step outward requires huge joint angles. A naive controller that divides hand speed by that tiny outward reach commands an explosive joint whip. Adding a small damping cushion trades a millimeter of tracking accuracy to keep joint speed smooth and safe.",
+    "answer_changing_condition": "In the comfortable middle of the arm's reach with a bent elbow, reach is healthy in every direction and no whip occurs.",
     "familiar_situation": "Trying to pull a slack rope tight from the middle—the straighter the rope gets, the harder you must yank sideways to pull the ends one millimeter closer.",
     "what_analogy_does_not_preserve": "A rope only pulls in tension, whereas a multi-joint robot arm can hit internal singularities even inside its workspace when two rotary axes line up (gimbal lock).",
     "transfer": {
