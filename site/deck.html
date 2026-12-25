@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six Physical Boundaries Decide Whether a Robot Arm Succeeds or Breaks — Deck</title>
+<style>
+  @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+  :root {
+    --bg: #f4ede1; --surface: #fbf8f2; --surface-alt: #ece4d5; --line: #dccfba;
+    --ink: #211a16; --muted: #54493f; --line-strong: #8f7d69; --espresso: #3a2e26;
+    --sand: #e3b98f; --accent: #9b4019; --rust: #9b4019; --teal: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10); --teal-soft: rgba(143, 125, 105, 0.10);
+    --font-display: 'Fraunces', Georgia, serif; --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em { font-style: italic; color: #9b4019; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); height: 100%; }
+  .deck-chrome {
+    position: fixed; top: 0; left: 0; right: 0; height: 52px; background: var(--surface-alt);
+    border-bottom: 1.5px solid var(--line-strong); display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; z-index: 40; gap: 12px;
+  }
+  .chrome-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .chrome-brand { font: 700 0.95rem/1.1 var(--font-display); color: var(--espresso); white-space: nowrap; }
+  .chrome-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chrome-links a { font: 600 12px/1 var(--font-body); color: var(--muted); text-decoration: none; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls { display: flex; align-items: center; gap: 8px; }
+  .btn { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--espresso); font: 600 12px/1 var(--font-body); padding: 7px 11px; border-radius: 7px; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter { font: 600 12px/1 var(--font-mono); color: var(--espresso); padding: 0 6px; min-width: 68px; text-align: center; }
+  .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
+  .progress-fill { height: 100%; background: var(--accent); width: 12.5%; transition: width 180ms ease; }
+  .stage { padding: 68px 24px 24px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .slide {
+    display: none; width: 100%; max-width: 1200px; min-height: 600px; background: var(--surface);
+    border: 1.5px solid var(--line-strong); border-top: 5px solid var(--accent); border-radius: 12px;
+    padding: 28px 34px 24px; box-shadow: 0 10px 30px rgba(33, 26, 22, 0.06);
+    flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .slide.active { display: flex; }
+  .slide-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .eyebrow { font: 700 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 5px; }
+  .slide h1, .slide h2 { margin: 0; font-family: var(--font-display); color: var(--espresso); line-height: 1.18; }
+  .slide h1 { font-size: clamp(1.75rem, 2.8vw, 2.35rem); }
+  .slide h2 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); }
+  .dek { margin: 6px 0 0; color: var(--muted); font-size: 0.96rem; line-height: 1.45; max-width: 78ch; }
+  .limit-pill { font: 700 11px/1 var(--font-mono); text-transform: uppercase; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--teal); background: var(--teal-soft); color: var(--espresso); white-space: nowrap; }
+  .limit-pill--copper { border-color: var(--rust); background: var(--accent-soft); color: var(--rust); }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; flex: 1; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; }
+  .card--accent { border-left: 4px solid var(--accent); }
+  .card--teal { border-left: 4px solid var(--teal); }
+  .card h3 { margin: 0 0 6px; font: 700 0.96rem/1.25 var(--font-display); color: var(--espresso); }
+  .card p, .card li { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--ink); }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 4px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
+  .kpi { background: var(--surface-alt); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; }
+  .kpi span { display: block; font: 600 10.5px/1.2 var(--font-mono); text-transform: uppercase; color: var(--muted); }
+  .kpi strong { display: block; margin-top: 4px; font: 700 1.18rem/1.15 var(--font-mono); color: var(--espresso); }
+  .kpi strong.copper { color: var(--rust); }
+  .visual-box { background: var(--surface-alt); border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+  .visual-box svg { width: 100%; height: auto; display: block; background: #fbf8f2; border: 1px solid var(--line); border-radius: 6px; }
+  .slide-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; font: 500 11.5px/1.2 var(--font-mono); color: var(--muted); }
+  .overview-overlay { display: none; position: fixed; inset: 55px 0 0 0; background: rgba(244, 237, 225, 0.97); z-index: 35; padding: 24px; overflow-y: auto; }
+  .overview-overlay.open { display: block; }
+  .overview-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .ov-card { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 9px; padding: 12px 14px; cursor: pointer; text-align: left; }
+  .ov-card:hover, .ov-card.current { border-color: var(--accent); }
+  .ov-card small { font: 700 10.5px/1 var(--font-mono); color: var(--rust); text-transform: uppercase; }
+  .ov-card h4 { margin: 5px 0 4px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .ov-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .notes-drawer { display: none; position: fixed; left: 20px; right: 20px; bottom: 14px; max-width: 1200px; margin: 0 auto; background: var(--espresso); color: var(--bg); border-radius: 10px; padding: 14px 18px; z-index: 45; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer header { display: flex; justify-content: space-between; align-items: center; font: 700 11px/1 var(--font-mono); text-transform: uppercase; color: #f4ede1; margin-bottom: 6px; }
+  .notes-drawer p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 900px) { .grid-2-eq { grid-template-columns: 1fr; } .slide { padding: 18px; min-height: auto; } }
+  @media print {
+    @page { size: landscape; margin: 0.4in; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fbf8f2; height: auto; }
+    .deck-chrome, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide { display: flex !important; box-shadow: none; border: 1.5px solid #8f7d69; min-height: 6.7in; max-width: none; margin: 0; break-inside: avoid; page-break-after: always; }
+    .slide:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <span class="chrome-brand">Conference Deck &middot; MIT 6.4210 Robotic Manipulation</span>
+    <nav class="chrome-links" aria-label="Course pages">
+      <a href="index.html">Portal</a>
+      <a href="learn.html">Workbench</a>
+      <a href="whitepaper.html">Whitepaper</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button type="button" class="btn" id="btn-prev">&larr; Prev</button>
+    <span class="slide-counter" id="slide-counter">1 / 8</span>
+    <button type="button" class="btn" id="btn-next">Next &rarr;</button>
+    <button type="button" class="btn" id="btn-grid">Map (G)</button>
+    <button type="button" class="btn" id="btn-notes">Notes (N)</button>
+    <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main class="stage">
+  <section class="slide active" data-title="Open-Air Geometry Forgives; Physical Contact Does Not" data-notes="Why simple open-air robot rules fail at the exact moment a robot touches, sees, or chooses around real objects.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">MIT 6.4210 &middot; Robotic Manipulation</p>
+        <h1>Six Physical Boundaries Decide Whether a <em>Robot Arm</em> Succeeds or Breaks</h1>
+        <p class="dek">Why do simple open-air robot rules fail at the exact moment a robot touches, sees, or chooses around real objects?</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">6 Verified Labs</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Open-Air Geometry Forgives; Physical Contact Does Not</h3>
+        <p>Across six MIT 6.4210 manipulation principles verified in <code>data/exports/lab-verification-results.json</code>, failure happens when a controller crosses a sharp boundary in:</p>
+        <ul>
+          <li>Friction cone angle (<code>lab01</code>) &amp; straight-arm reach (<code>lab02</code>)</li>
+          <li>Wall stiffness (<code>lab03</code>) &amp; starting pose basin (<code>lab04</code>)</li>
+          <li>Corridor width (<code>lab05</code>) &amp; split human demonstrations (<code>lab06</code>)</li>
+        </ul>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric robot arm plate">
+          <polygon points="250,35 455,135 250,235 45,135" fill="#ece4d5" stroke="#dccfba" stroke-width="1.5"/>
+          <polygon points="95,150 155,180 155,130 95,100" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6"/>
+          <polygon points="155,180 205,155 205,105 155,130" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6"/>
+          <polygon points="145,75 205,105 155,130 95,100" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/>
+          <polygon points="255,140 315,170 315,105 255,75" fill="#ebe3d6" stroke="#9b4019" stroke-width="2"/>
+          <polygon points="315,170 365,145 365,80 315,105" fill="#ddd3c4" stroke="#9b4019" stroke-width="2"/>
+          <polygon points="305,50 365,80 315,105 255,75" fill="#e3b98f" stroke="#9b4019" stroke-width="2"/>
+          <text x="150" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">Open-Air Path</text>
+          <text x="315" y="195" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">Contact Boundary</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Source: <code>docs/DECK.md</code></span><span>1 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Squeezing Harder Holds Only Inside the Friction Cone" data-notes="Lab 01: Dry cone 26.57 deg holds; outside at 35 deg, 10x squeeze causes 10x ejection.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Contact Physics &middot; Lab 01</p>
+        <h2>Squeezing Harder Holds Only Inside the Friction Cone</h2>
+        <p class="dek">Why does squeezing harder sometimes eject an object faster? Sideways grip is capped at <code>mu * f_n</code>, forming cone half-angle <code>alpha = arctan(mu)</code>.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Dry vs. Oiled Cone Thresholds</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>Dry Cone (26.57&deg;) at 15&deg;</span><strong>0.0 N eject</strong></div>
+          <div class="kpi"><span>Outside Cone (35&deg;)</span><strong class="copper">1.64 &rarr; 16.40 N</strong></div>
+          <div class="kpi"><span>Oiled Cone (5.71&deg;) at 15&deg;</span><strong class="copper">8.111 N eject</strong></div>
+        </div>
+        <p style="margin-top:12px;">Raising squeeze <code>10x</code> (<code>10 N &rarr; 100 N</code>) outside the cone multiplies outward ejection <code>10x</code>.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Friction cone ejection chart">
+          <text x="30" y="45" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Inside Dry Cone (15&deg;, 100 N squeeze)</text>
+          <rect x="30" y="55" width="4" height="22" fill="#3a2e26"/><text x="45" y="71" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26">0.0 N ejection</text>
+          <text x="30" y="110" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Oiled Cone (15&deg;, 50 N squeeze)</text>
+          <rect x="30" y="120" width="175" height="22" fill="#8f7d69"/><text x="215" y="136" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">8.111 N ejection</text>
+          <text x="30" y="175" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Outside Dry Cone (35&deg;, 100 N squeeze)</text>
+          <rect x="30" y="185" width="350" height="22" fill="#9b4019"/><text x="388" y="201" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">16.40 N</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 01 &middot; Force Closure</span><span>2 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="A Small Damping Cushion Caps Straight-Arm Speed Spikes" data-notes="Lab 02: At 0.5 deg from straight, undamped speed hits 256.23 rad/s; 0.05 damping caps to 1.552 rad/s.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Arm Kinematics &middot; Lab 02</p>
+        <h2>A Small Damping Cushion Caps Straight-Arm Speed Spikes</h2>
+        <p class="dek">Near a straight elbow, the smallest directional gain drops toward zero, so undamped solvers divide by near-zero.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Trading Impossible Tracking for Safety</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>Bent (45&deg;)</span><strong>2.613 rad/s</strong></div>
+          <div class="kpi"><span>Near-Straight (0.5&deg;)</span><strong class="copper">256.23 rad/s</strong></div>
+          <div class="kpi"><span>Damped (lambda=0.05)</span><strong>1.552 rad/s (165.1x cut)</strong></div>
+        </div>
+        <p style="margin-top:12px;">The damping cushion trades <code>0.9939</code> tracking error along the locked direction for hardware safety.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Undamped vs damped joint speed">
+          <text x="30" y="50" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Undamped at 0.5&deg;</text>
+          <rect x="30" y="60" width="380" height="24" rx="3" fill="#9b4019"/><text x="30" y="102" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">256.23 rad/s (violent joint whip)</text>
+          <text x="30" y="145" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Damped Cushion (lambda = 0.05)</text>
+          <rect x="30" y="155" width="8" height="24" rx="2" fill="#3a2e26"/><text x="48" y="172" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">1.552 rad/s (165.1x lower)</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 02 &middot; Damped Inverse Kinematics</span><span>3 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Soft Spring Control Absorbs Camera Error Against Hard Walls" data-notes="Lab 03: Stiff tracking hits 50.0 N on 2.0 mm offset against 50,000 N/m wall; 500 N/m spring caps at 0.99 N.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Touch Control &middot; Lab 03</p>
+        <h2>Soft Spring Control Absorbs Camera Error Against Hard Walls</h2>
+        <p class="dek">In open air both controllers have <code>0.0 mm</code> error, but against a <code>50,000 N/m</code> wall with a <code>2.0 mm</code> offset, stiffness decides safety.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--teal">
+        <h3>Stiff Position vs. 500 N/m Virtual Spring</h3>
+        <ul>
+          <li><strong>Stiff Position Control:</strong> Spikes to <strong><code>50.0 N</code></strong> contact force.</li>
+          <li><strong><code>500 N/m</code> Spring-Like Control:</strong> Caps contact force at <strong><code>0.99 N</code></strong> (<strong><code>50.5x</code> lower</strong>).</li>
+        </ul>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wall force comparison">
+          <text x="30" y="55" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Stiff Position Tracking</text>
+          <rect x="30" y="65" width="370" height="24" rx="3" fill="#9b4019"/><text x="408" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">50.0 N</text>
+          <text x="30" y="135" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">500 N/m Virtual Spring (50.5x lower)</text>
+          <rect x="30" y="145" width="10" height="24" rx="2" fill="#3a2e26"/><text x="50" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">0.99 N</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 03 &middot; Impedance Control</span><span>4 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Nearest-Point Shape Matching Needs a Good Starting Basin" data-notes="Lab 04: 15 deg initial error -> 0.0 RMSE; 165 deg -> 1.9101 RMSE flipped trap.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">3D Perception &middot; Lab 04</p>
+        <h2>Nearest-Point Shape Matching Needs a Good Starting Basin</h2>
+        <p class="dek">Iterative Closest Point pairs each point to its nearest neighbor and solves for rigid rotation and shift.</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Local Attraction Basin Limit</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>15&deg; Initial Error</span><strong>0.0 RMSE</strong></div>
+          <div class="kpi"><span>165&deg; Initial Error</span><strong class="copper">1.9101 RMSE</strong></div>
+        </div>
+        <p style="margin-top:12px;">From <code>165&deg;</code> off, nearest-point matching pairs points to the wrong side of the object and locks into a flipped trap.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ICP attraction basin curve">
+          <rect x="55" y="25" width="410" height="155" fill="#fbf8f2" stroke="#dccfba"/>
+          <line x1="55" y1="180" x2="465" y2="180" stroke="#211a16" stroke-width="1.5"/>
+          <polyline points="75,178 165,178 245,120 340,55 435,55" fill="none" stroke="#9b4019" stroke-width="3"/>
+          <circle cx="95" cy="178" r="5" fill="#3a2e26"/><text x="105" y="166" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#3a2e26">15&deg;: 0.0 RMSE</text>
+          <circle cx="415" cy="55" r="5.5" fill="#9b4019"/><text x="360" y="42" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9b4019" font-weight="700">165&deg;: 1.9101 RMSE</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 04 &middot; ICP Registration</span><span>5 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Joint-Space Maps Keep the Whole Arm Clear of Obstacles" data-notes="Lab 05: Straight hand path hits at 10/21 waypoints; joint-space BFS clears in 15 steps.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Whole-Arm Planning &middot; Lab 05</p>
+        <h2>Joint-Space Maps Keep the Whole Arm Clear of Obstacles</h2>
+        <p class="dek">Why does a clear straight line for the hand still crash the elbow?</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--teal">
+        <h3>Configuration Space vs. Narrow Corridors</h3>
+        <ul>
+          <li><strong>Hand-Only Straight Line:</strong> Collides at <code>10</code> of <code>21</code> waypoints.</li>
+          <li><strong>Joint-Space Search:</strong> Plans all joints at once and clears in <code>15</code> steps.</li>
+          <li><strong>Narrow-Corridor Limit:</strong> Hit rate drops from <code>1.0</code> (width <code>0.25</code>) to <code>0.84</code> (<code>0.15</code>), <code>0.40</code> (<code>0.08</code>), and <code>0.10</code> (<code>0.03</code>). Above radius <code>0.42</code>, no path exists.</li>
+        </ul>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corridor hit rate bars">
+          <line x1="60" y1="180" x2="450" y2="180" stroke="#211a16" stroke-width="1.5"/>
+          <rect x="85" y="45" width="55" height="135" fill="#3a2e26"/><text x="112" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5">w=0.25 (1.0)</text>
+          <rect x="180" y="67" width="55" height="113" fill="#8f7d69"/><text x="207" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5">w=0.15 (0.84)</text>
+          <rect x="275" y="126" width="55" height="54" fill="#9b4019"/><text x="302" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5">w=0.08 (0.40)</text>
+          <rect x="370" y="166" width="55" height="14" fill="#9b4019"/><text x="397" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5">w=0.03 (0.10)</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 05 &middot; Configuration Space</span><span>6 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Step-by-Step Denoising Picks One Safe Path Instead of Averaging" data-notes="Lab 06: MSE averaging hits post until p* = 0.71875; denoising clears 100% across all splits.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Learning From Demonstrations &middot; Lab 06</p>
+        <h2>Step-by-Step Denoising Picks One Safe Path Instead of Averaging</h2>
+        <p class="dek">Why does averaging safe human paths at <code>y = &plusmn;0.8</code> steer straight into a <code>0.35</code>-radius obstacle?</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Averaging vs. Multimodal Denoising</h3>
+        <ul>
+          <li><strong>Mean-Squared-Error Averaging:</strong> Predicts <code>y = 0.0</code> at a <code>50/50</code> split and crashes until one side exceeds <code>p* = 0.71875</code>.</li>
+          <li><strong>Step-by-Step Denoising:</strong> Commits to one coherent side and clears <strong><code>100%</code></strong> across every split (<code>0.50</code> to <code>0.95</code>) with mean <code>|y| = 0.8</code>.</li>
+        </ul>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bimodal denoising vs MSE">
+          <circle cx="250" cy="110" r="32" fill="#9b4019" fill-opacity="0.22" stroke="#9b4019" stroke-width="2"/>
+          <text x="250" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9b4019" font-weight="700">Post r=0.35</text>
+          <line x1="60" y1="110" x2="218" y2="110" stroke="#9b4019" stroke-width="3" stroke-dasharray="5,3"/>
+          <path d="M60,110 Q155,45 250,48 T440,110" fill="none" stroke="#3a2e26" stroke-width="3"/>
+          <text x="250" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">Denoising: 100% Clear (|y|=0.8)</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 06 &middot; Diffusion Policy</span><span>7 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Every Manipulation Failure Is a Boundary Crossing" data-notes="Closing synthesis: every manipulation failure is a boundary crossing.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Synthesis &middot; Boundary Checklist</p>
+        <h2>Every Manipulation Failure Is a <em>Boundary Crossing</em></h2>
+        <p class="dek">Cone angle, straight-arm reach, wall stiffness, pose basin, corridor width, or mode balance.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">Review Gate</span>
+    </div>
+    <div class="card card--accent">
+      <h3>Six Boundaries to Check Before Deploying Any Arm Controller</h3>
+      <ul>
+        <li><strong>Contact:</strong> Stay inside the friction cone (<code>26.57&deg;</code> dry, <code>5.71&deg;</code> oiled).</li>
+        <li><strong>Kinematics:</strong> Keep damping <code>lambda = 0.05</code> near straight-arm singularities (<code>165.1x</code> speed cap).</li>
+        <li><strong>Touch:</strong> Use soft spring-like force control (<code>500 N/m</code>) against hard surfaces (<code>50.5x</code> lower force).</li>
+        <li><strong>Perception &amp; Planning:</strong> Seed ICP inside its basin and plan whole-arm paths in joint space.</li>
+        <li><strong>Demonstrations:</strong> Use step-by-step denoising when humans show two valid ways around an obstacle.</li>
+      </ul>
+    </div>
+    <div class="slide-foot">
+      <span>Gate: <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</span>
+      <span>8 / 8</span>
+    </div>
+  </section>
+</main>
+
+<div class="overview-overlay" id="overview-overlay" aria-label="Deck map"><div class="overview-grid" id="overview-grid"></div></div>
+<aside class="notes-drawer" id="notes-drawer" aria-label="Speaker notes">
+  <header><span id="notes-title">Speaker Notes</span><button type="button" class="btn" id="btn-close-notes" style="padding:4px 8px;">Close (N)</button></header>
+  <p id="notes-body"></p>
+</aside>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length; let current = 0;
+  const counterEl = document.getElementById('slide-counter'), fillEl = document.getElementById('progress-fill');
+  const overviewOverlay = document.getElementById('overview-overlay'), overviewGrid = document.getElementById('overview-grid');
+  const notesDrawer = document.getElementById('notes-drawer'), notesTitle = document.getElementById('notes-title'), notesBody = document.getElementById('notes-body');
+  const btnGrid = document.getElementById('btn-grid'), btnNotes = document.getElementById('btn-notes');
+
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const card = document.createElement('button'); card.type = 'button';
+      card.className = 'ov-card' + (idx === current ? ' current' : '');
+      const eyebrow = s.querySelector('.eyebrow')?.textContent || `Card ${idx + 1}`;
+      const title = s.dataset.title || `Card ${idx + 1}`;
+      const dek = s.querySelector('.dek')?.textContent || '';
+      card.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} &middot; ${eyebrow.split('·')[0]}</small><h4>${title}</h4><p>${dek.slice(0, 95)}${dek.length > 95 ? '...' : ''}</p>`;
+      card.addEventListener('click', () => { goTo(idx); toggleGrid(false); });
+      overviewGrid.appendChild(card);
+    });
+  }
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counterEl.textContent = `${current + 1} / ${total}`;
+    fillEl.style.width = `${((current + 1) / total) * 100}%`;
+    notesTitle.textContent = `Speaker Notes · ${current + 1} / ${total} (${slides[current].dataset.title || ''})`;
+    notesBody.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', `#slide-${current + 1}`);
+    if (overviewOverlay.classList.contains('open')) buildOverview();
+  }
+  function toggleGrid(force) {
+    const open = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open');
+    overviewOverlay.classList.toggle('open', open); btnGrid.classList.toggle('active', open);
+    if (open) buildOverview();
+  }
+  function toggleNotes(force) {
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', open); btnNotes.classList.toggle('active', open);
+  }
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+  btnGrid.addEventListener('click', () => toggleGrid());
+  btnNotes.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') goTo(0);
+    else if (e.key === 'End') goTo(total - 1);
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'Escape') { toggleGrid(false); toggleNotes(false); }
+  });
+  const m = window.location.hash.match(/^#slide-(\d+)$/);
+  if (m) { const i = parseInt(m[1], 10) - 1; if (!Number.isNaN(i)) goTo(i); } else goTo(0);
+})();
+</script>
+</body>
+</html>
