@@ -44,11 +44,11 @@ def exp_impedance_contact_force() -> dict:
         "id": "impedance_contact_force",
         "title": "Experiment 2: Compliant Spring Caps Contact Force 100x Lower on 2 mm Error",
         "limit": "boundary_constraint",
-        "finding": f"A 2 mm camera error produces {f_rigid:.1f} N of jamming force under rigid position control vs just {f_compliant:.1f} N under compliant impedance control.",
+        "finding": f"A 2 mm camera error produces {f_rigid:.1f} N of jamming force under rigid position control vs just {f_compliant:.1f} N under soft spring-like control.",
         "chart_title": "Peak Contact Force (N) From 2 mm Alignment Error (lower is safer)",
         "bars": [
             {"label": "Rigid position control (Kp=50k)", "value": f_rigid, "display": f"{f_rigid:.1f} N (jams!)", "highlight": False},
-            {"label": "Compliant impedance (Kp=500)", "value": f_compliant, "display": f"{f_compliant:.1f} N (safe)", "highlight": True},
+            {"label": "Soft spring control (Kp=500)", "value": f_compliant, "display": f"{f_compliant:.1f} N (safe)", "highlight": True},
         ],
     }
 

@@ -67,7 +67,7 @@
         <p><strong>What the analogy does not preserve:</strong> Human arms have mechanical muscle compliance built into tendons, whereas electric robot arms often synthesize compliance through high-rate torque feedback loops that can oscillate if delayed.</p>
         <p><strong>Unfamiliar transfer puzzle:</strong> A surgical robot inserts a probe into tissue that moves 2 mm with breathing. Why is compliant force/impedance control safer than high-gain position tracking?</p>
         <p><strong>Same mechanism:</strong> Controlled compliance bounds peak contact force under millimeter geometric uncertainty.</p>
-        <p><strong>Strong answer:</strong> Explains that high-gain position control converts 2 mm motion uncertainty into huge contact force spikes, whereas impedance control caps force via programmable stiffness and damping.</p>
+        <p><strong>Strong answer:</strong> Explains that high-gain position control converts 2 mm motion uncertainty into huge contact force spikes, whereas virtual-spring control caps force via programmable stiffness and damping.</p>
         <p><strong>Partial answer:</strong> Says softer control is gentler without linking contact stiffness to perception/position error.</p>
         <p><strong>Misconception:</strong> Thinks buying a more precise motor encoder eliminates contact jamming under environment uncertainty.</p>
       </div>
@@ -75,11 +75,11 @@
     <section class="sd-section">
       <h2>Formal Terms &amp; Verified Sources</h2>
       <div class="sd-box">
-        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Impedance / stiffness control</strong></td><td>Controlling the spring-and-damper force response of a robot hand rather than forcing rigid coordinates.</td></tr><tr><td><strong>Contact jamming</strong></td><td>Wedging caused when rigid position commands fight stiff physical geometry under small alignment errors.</td></tr></tbody></table>
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Virtual-spring / stiffness control</strong></td><td>Controlling the spring-and-damper force response of a robot hand rather than forcing rigid coordinates.</td></tr><tr><td><strong>Contact jamming</strong></td><td>Wedging caused when rigid position commands fight stiff physical geometry under small alignment errors.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-manipulation-toc.html</code> (SHA-256: <code>6c90e02122fe27f4...</code>, scope: <code>selected_sections_read</code>)</p>
         <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
         <p><strong>Evidence boundaries:</strong> Covers virtual spring-damper contact control from MIT 6.4210; requires low-latency torque sensing or backdrivable actuators.</p>
-        <ul><li><code>raw-material/sources/mit-manipulation-toc.html: Force Control and Impedance Control</code></li></ul>
+        <ul><li><code>raw-material/sources/mit-manipulation-toc.html: Force Control and Virtual-Spring Control</code></li></ul>
       </div>
     </section>
   </main>

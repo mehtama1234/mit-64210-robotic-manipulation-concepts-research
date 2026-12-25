@@ -9,11 +9,11 @@
   },
   "why_ladder": {
     "what_changed": "Differential inverse kinematics maps desired hand velocity to joint velocities through the damped pseudoinverse of the arm's geometric Jacobian.",
-    "why_it_helps": "Monitoring the smallest singular value of the Jacobian detects near-singular arm postures and damps joint speeds before commands blow up to infinity.",
+    "why_it_helps": "Monitoring the smallest singular value of the joint-to-hand speed map detects near-singular arm postures and damps joint speeds before commands blow up to infinity.",
     "why_that_matters": "When an arm fully extends its elbow, two joint axes align and the hand loses the physical ability to move outward, causing naive velocity inversion to command violent joint whips.",
     "fundamental_limit": "boundary_constraint",
     "simple_picture": "Extending your own arm completely straight at the elbow: you can swing your hand up or sideways, but you cannot push your hand straight forward another inch without moving your shoulder.",
-    "disproof_test": "Command a tiny outward hand velocity near a fully straightened elbow using an undamped inverse Jacobian: commanded joint angular velocity explodes toward infinity."
+    "disproof_test": "Command a tiny outward hand velocity near a fully straightened elbow using an undamped inverse joint-to-hand speed map: commanded joint angular velocity explodes toward infinity."
   },
   "mml": {
     "question_and_purpose": "Why can asking a robot hand to move one slow centimeter suddenly make its elbow whip violently?",
@@ -44,7 +44,7 @@
       },
       {
         "term": "Damped least-squares inverse kinematics",
-        "plain_meaning": "Adding a small regularization cushion to the Jacobian inverse so joint speeds stay bounded near singularities."
+        "plain_meaning": "Adding a small regularization cushion to the joint-to-hand speed map inverse so joint speeds stay bounded near singularities."
       }
     ],
     "evidence": {

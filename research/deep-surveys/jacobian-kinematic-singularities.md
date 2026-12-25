@@ -11,7 +11,7 @@
 **Why does commanding a robot hand to move slowly in a straight line make its elbow spin violently when the arm is nearly straight?**
 
 ## 1. Core Mechanism
-Differential inverse kinematics turns a desired hand velocity $\dot{x}$ into joint turning speeds $\dot{q}$ using the arm's local sensitivity matrix, the geometric Jacobian $J(q)$:
+Differential inverse kinematics turns a desired hand velocity $\dot{x}$ into joint turning speeds $\dot{q}$ using the arm's local sensitivity matrix, the joint-to-hand speed map $J(q)$:
 $$\dot{x} = J(q)\,\dot{q}$$
 
 In normal bent postures away from reach limits or lined-up hinges, $J(q)$ has full rank and its standard inverse $J^+$ yields smooth, bounded joint speeds. When an arm nears a **kinematic singularity**—such as straightening its elbow or lining up two rotary joints—the smallest directional gain $\sigma_{\min}(J)$ drops toward zero. Physically, the arm loses the ability to move the hand along that locked direction.

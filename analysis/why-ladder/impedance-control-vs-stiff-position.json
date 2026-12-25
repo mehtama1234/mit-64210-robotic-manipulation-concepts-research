@@ -33,13 +33,13 @@
       "same_mechanism_note": "Controlled compliance bounds peak contact force under millimeter geometric uncertainty."
     },
     "rubric": {
-      "strong": "Explains that high-gain position control converts 2 mm motion uncertainty into huge contact force spikes, whereas impedance control caps force via programmable stiffness and damping.",
+      "strong": "Explains that high-gain position control converts 2 mm motion uncertainty into huge contact force spikes, whereas virtual-spring control caps force via programmable stiffness and damping.",
       "partial": "Says softer control is gentler without linking contact stiffness to perception/position error.",
       "misconception": "Thinks buying a more precise motor encoder eliminates contact jamming under environment uncertainty."
     },
     "precise_terms": [
       {
-        "term": "Impedance / stiffness control",
+        "term": "Virtual-spring / stiffness control",
         "plain_meaning": "Controlling the spring-and-damper force response of a robot hand rather than forcing rigid coordinates."
       },
       {
@@ -49,7 +49,7 @@
     ],
     "evidence": {
       "source_spans": [
-        "raw-material/sources/mit-manipulation-toc.html: Force Control and Impedance Control"
+        "raw-material/sources/mit-manipulation-toc.html: Force Control and Virtual-Spring Control"
       ],
       "evidence_boundaries": "Covers virtual spring-damper contact control from MIT 6.4210; requires low-latency torque sensing or backdrivable actuators.",
       "verification_script": "experiments/run_all.py"

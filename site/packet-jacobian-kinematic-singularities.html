@@ -54,10 +54,10 @@
       <h2>Why It Works, Step by Step</h2>
       <div class="sd-box">
         <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Differential inverse kinematics maps desired hand velocity to joint velocities through the damped pseudoinverse of the arm&#x27;s geometric Jacobian.</p></div>
-        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Monitoring the smallest singular value of the Jacobian detects near-singular arm postures and damps joint speeds before commands blow up to infinity.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Monitoring the smallest singular value of the joint-to-hand speed map detects near-singular arm postures and damps joint speeds before commands blow up to infinity.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>When an arm fully extends its elbow, two joint axes align and the hand loses the physical ability to move outward, causing naive velocity inversion to command violent joint whips.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Extending your own arm completely straight at the elbow: you can swing your hand up or sideways, but you cannot push your hand straight forward another inch without moving your shoulder.</p></div>
-        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>Command a tiny outward hand velocity near a fully straightened elbow using an undamped inverse Jacobian: commanded joint angular velocity explodes toward infinity.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>Command a tiny outward hand velocity near a fully straightened elbow using an undamped inverse joint-to-hand speed map: commanded joint angular velocity explodes toward infinity.</p></div>
       </div>
     </section>
     <section class="sd-section">
@@ -75,7 +75,7 @@
     <section class="sd-section">
       <h2>Formal Terms &amp; Verified Sources</h2>
       <div class="sd-box">
-        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Kinematic singularity</strong></td><td>An arm posture where aligned joint axes lose a degree of motion freedom and naive inverse velocity explodes.</td></tr><tr><td><strong>Damped least-squares inverse kinematics</strong></td><td>Adding a small regularization cushion to the Jacobian inverse so joint speeds stay bounded near singularities.</td></tr></tbody></table>
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Kinematic singularity</strong></td><td>An arm posture where aligned joint axes lose a degree of motion freedom and naive inverse velocity explodes.</td></tr><tr><td><strong>Damped least-squares inverse kinematics</strong></td><td>Adding a small regularization cushion to the joint-to-hand speed map inverse so joint speeds stay bounded near singularities.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-manipulation-toc.html</code> (SHA-256: <code>6c90e02122fe27f4...</code>, scope: <code>selected_sections_read</code>)</p>
         <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
         <p><strong>Evidence boundaries:</strong> Covers differential kinematics from MIT 6.4210; global collision-free motion planning is needed for large obstacle avoidance.</p>

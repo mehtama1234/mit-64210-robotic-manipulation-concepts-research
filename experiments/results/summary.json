@@ -25,7 +25,7 @@
       "id": "impedance_contact_force",
       "title": "Experiment 2: Compliant Spring Caps Contact Force 100x Lower on 2 mm Error",
       "limit": "boundary_constraint",
-      "finding": "A 2 mm camera error produces 100.0 N of jamming force under rigid position control vs just 1.0 N under compliant impedance control.",
+      "finding": "A 2 mm camera error produces 100.0 N of jamming force under rigid position control vs just 1.0 N under soft spring-like control.",
       "chart_title": "Peak Contact Force (N) From 2 mm Alignment Error (lower is safer)",
       "bars": [
         {
@@ -35,7 +35,7 @@
           "highlight": false
         },
         {
-          "label": "Compliant impedance (Kp=500)",
+          "label": "Soft spring control (Kp=500)",
           "value": 1.0,
           "display": "1.0 N (safe)",
           "highlight": true

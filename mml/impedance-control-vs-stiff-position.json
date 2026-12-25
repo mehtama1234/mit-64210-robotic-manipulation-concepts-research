@@ -15,7 +15,7 @@
   ],
   "layer_1_plain_answer": "A stiff arm tries to force its hand to an exact point no matter what sits in the way. When a camera is off by two millimeters and the hand hits a solid wall, a stiff controller cranks motor force until something breaks. Acting like a soft spring lets the hand yield gently on a bump and slide into place. In open air far from obstacles, stiff tracking works fine.",
   "why_ladder": {
-    "what_changed": "Impedance control commands joint torques that make the robot hand behave like a programmable virtual spring-damper instead of enforcing rigid millimeter position targets.",
+    "what_changed": "Virtual-spring control commands joint torques that make the robot hand behave like a programmable virtual spring-damper instead of enforcing rigid millimeter position targets.",
     "why_it_helps": "When the robot touches a stiff table or peg-hole wall with 2 mm of perception error, a virtual spring yields gently with bounded force instead of commanding infinite torque and jamming.",
     "why_that_matters": "Rigid position control over stiff physical contact turns tiny sensor uncertainty into destructive contact forces.",
     "fundamental_limit": "boundary_constraint",
@@ -52,7 +52,7 @@
   "boundary": "Virtual impedance requires low-latency torque sensing or backdrivable actuators; excessive loop delay causes contact chatter.",
   "precise_terms": [
     {
-      "term": "Impedance control",
+      "term": "Virtual-spring control",
       "plain_anchor": "Controlling the spring-and-damper force response of a robot hand rather than forcing rigid coordinates."
     },
     {
@@ -72,7 +72,7 @@
     "question": "Why is compliant force control safer than high-gain position tracking, and what hardware limit still matters?"
   },
   "rubric": {
-    "strong": "Explains that high-gain position control converts 2 mm motion uncertainty into huge contact force spikes, whereas impedance control caps force via programmable stiffness and damping.",
+    "strong": "Explains that high-gain position control converts 2 mm motion uncertainty into huge contact force spikes, whereas virtual-spring control caps force via programmable stiffness and damping.",
     "partial": "Says softer control is gentler without linking contact stiffness to perception/position error.",
     "misconception": "Thinks buying a more precise motor encoder eliminates contact jamming under environment uncertainty."
   },

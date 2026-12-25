@@ -2,20 +2,20 @@
   "files": {
     "earlier-index.html": "6f22aa305fded3348a96953e73c0359741b182a518ff87b4edc9918aa0b1227f",
     "earlier-sources.html": "57cf966074283cc72572126679fa71133f1ef6b343eef759769d37d6df4608a3",
-    "experiments.html": "273562ccbf53b310826c3fe7b3807c82a49a829bc1bf23126b29e2c4a145c49a",
-    "index.html": "5d5a84bad3d3697aa5407c70eda35fc62ac37666fa78d886b4e7b88b37d97af9",
-    "learn.html": "9aaf7d5fddd2a0dca9bb7fd06170f0a79ac8a7218340d7711b97a7845876472a",
+    "experiments.html": "6aa1825c98bf9cfd982a0abcb341d9b03ad408baa81397517bea31215a6429ab",
+    "index.html": "ea90755361b3fecb577034f931847960bbe72b5559ced31d08275d52c675e654",
+    "learn.html": "12e33a1514298c129dc697511a7c65cc85ec2677cdc564ff4d741644a0ae1486",
     "packet-configuration-space-collision-free-planning.html": "ae67ada38ff1b7fd2b4a701f4d4485b3db31d910c5f4c03e2e0be979f6bb0025",
     "packet-diffusion-policy-multimodal-actions.html": "4287f1befff776aae2776d7a5bbded7dafa1623ef0b10ae35d852606d6d2b893",
     "packet-force-closure-and-friction-cones.html": "22518b3016e4856de36739c57f4a757f7327650cb2037fc11036960450f9e69b",
     "packet-icp-point-cloud-registration.html": "7530c3368b9664039e670225ef834894f2cc57cce6be82f3c9ea67dca54cefa2",
-    "packet-impedance-control-vs-stiff-position.html": "fcccf1a93ff55b489cd65e90d38f302219fb56506a7be6b2e76375de8943ea04",
-    "packet-jacobian-kinematic-singularities.html": "3d323d32c5c51237ac78840220de2f00b007dc61624e01b664a38d102dc230d9",
+    "packet-impedance-control-vs-stiff-position.html": "4a6384583a69d9bc2cac2b3045b850e8b5c013cac5f3801593864164e79c80bf",
+    "packet-jacobian-kinematic-singularities.html": "de9ac6f598949349f60ad63b6e8f3e65667f078abd700070704d3b9cb9d373c8",
     "reader.css": "626c600187106edd75ca66c4f272d423ef647ad221bff1ac18bf42dc4688af64",
     "site.json": "6683803fe047832badccc5e204792709af3bbff57618a4fe481e587b06ccec01",
-    "sources.html": "eb46869860895874cdd5b91483091fbfad234b887a4c7614551107856ef4a107",
-    "unit-1.html": "9d2669d5fe8e4cd3b9833a4a0ea2e45b6c1777eac65695a912ccc471fde6adfe",
+    "sources.html": "381110c6e37c4498bd868e7df51ff971b68139a777d28bd39f7c158b65e4b618",
+    "unit-1.html": "e8085ac6b366f97c2149f7a796087b915b3d0a3443e72657405f317de2e99f3d",
     "unit-2.html": "fb26db92bd9294e5ea6ebcd38302368f4c1ada92a8559fe37800d7b374c30a7a",
-    "unit-3.html": "c589b70dbd181a3273d2f8506d64de9517d95bc665908e2e157ca9a8659aff1b"
+    "unit-3.html": "808b81f1e58da9fd9dc9226ea91459ba57245444311c5fff6b9ae869e1a4e382"
   }
 }
