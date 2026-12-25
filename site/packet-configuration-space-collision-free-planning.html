@@ -27,9 +27,9 @@
   <nav class="sd-nav">
     <div class="sd-brand"><a href="earlier-index.html">MIT 6.4210 (Robotic Manipulation)</a></div>
     <div>
-      <a href="earlier-index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="earlier-sources.html">Evidence Ledger</a>
+      <a href="earlier-index.html">Concept Guide</a>
+      <a href="experiments.html">Local Simulations</a>
+      <a href="earlier-sources.html">Pinned Sources</a>
       <button class="sd-btn" id="themeToggle" type="button">Theme</button>
     </div>
   </nav>
@@ -43,7 +43,7 @@
   </header>
   <main class="sd-wrap">
     <section class="sd-section">
-      <h2>Layer 1 — Everyday Words First</h2>
+      <h2>What Happens in Everyday Words</h2>
       <div class="sd-box">
         <p><strong>Everyday words:</strong> joint, point, maze, free, narrow</p>
         <p>Watching only the hand tip misses the elbow swinging into the shelf. Instead, list all seven joint angles together so the entire robot pose becomes one single point inside a seven-dimensional maze. Any curve through the free zone of that maze guarantees the whole arm moves without a single bump.</p>
@@ -51,7 +51,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>5-Rung Why-Ladder</h2>
+      <h2>Why It Works, Step by Step</h2>
       <div class="sd-box">
         <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Motion planners map 3D workspace obstacles into forbidden regions of the robot&#x27;s joint-angle configuration space (C-space) and connect start to goal with sampling-based trees or convex graphs of free sets.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>In configuration space, the entire multi-link robot arm shrinks to a single point, so collision-free motion reduces to finding a continuous curve that stays inside free space.</p></div>
@@ -61,7 +61,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <h2>Everyday Analogy &amp; Where It Transfers</h2>
       <div class="sd-box">
         <p><strong>Familiar situation:</strong> Solving a Rubik&#x27;s cube as a path of valid cube states rather than staring at one single colored sticker.</p>
         <p><strong>What the analogy does not preserve:</strong> A Rubik&#x27;s cube has discrete finite moves, whereas robot joint angles form a continuous high-dimensional space where exact obstacle boundaries are too complex to write down explicitly.</p>
@@ -73,7 +73,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <h2>Formal Terms &amp; Verified Sources</h2>
       <div class="sd-box">
         <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Configuration space (C-space)</strong></td><td>The space of all joint-angle vectors where the entire robot reduces to one point.</td></tr><tr><td><strong>Sampling-based / GCS motion planning</strong></td><td>Finding collision-free paths through C-space using random trees or shortest paths across convex free regions.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-manipulation-toc.html</code> (SHA-256: <code>6c90e02122fe27f4...</code>, scope: <code>selected_sections_read</code>)</p>
@@ -86,8 +86,8 @@
 
   <footer class="sd-footer">
     <div class="sd-wrap">
-      <strong>MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+      <strong>MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)</strong> · Source-pinned first-principles research notes.
+      All draft notes remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
     </div>
   </footer>
   <script>

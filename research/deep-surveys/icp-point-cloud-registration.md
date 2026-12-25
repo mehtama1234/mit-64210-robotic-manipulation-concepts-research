@@ -1,6 +1,6 @@
 # Nearest-Neighbor Shape Matching Locks Onto the True Pose Only Inside Its Local Basin
 
-- **Repository:** `mit-64210-robotic-manipulation-concepts-research`
+- **Course:** MIT 6.4210 — Robotic Manipulation
 - **Topic Slug:** `icp-point-cloud-registration`
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`

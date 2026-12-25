@@ -1,6 +1,6 @@
 # Joint-Space Maps Prevent Elbow Collisions That Hand-Only Paths Miss
 
-- **Repository:** `mit-64210-robotic-manipulation-concepts-research`
+- **Course:** MIT 6.4210 — Robotic Manipulation
 - **Topic Slug:** `configuration-space-collision-free-planning`
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`

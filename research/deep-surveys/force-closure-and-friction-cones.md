@@ -1,6 +1,6 @@
 # Squeezing Harder Holds a Grasp Only Inside the Friction Cone
 
-- **Repository:** `mit-64210-robotic-manipulation-concepts-research`
+- **Course:** MIT 6.4210 — Robotic Manipulation
 - **Topic Slug:** `force-closure-and-friction-cones`
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`

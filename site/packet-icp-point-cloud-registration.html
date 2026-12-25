@@ -27,9 +27,9 @@
   <nav class="sd-nav">
     <div class="sd-brand"><a href="earlier-index.html">MIT 6.4210 (Robotic Manipulation)</a></div>
     <div>
-      <a href="earlier-index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="earlier-sources.html">Evidence Ledger</a>
+      <a href="earlier-index.html">Concept Guide</a>
+      <a href="experiments.html">Local Simulations</a>
+      <a href="earlier-sources.html">Pinned Sources</a>
       <button class="sd-btn" id="themeToggle" type="button">Theme</button>
     </div>
   </nav>
@@ -43,7 +43,7 @@
   </header>
   <main class="sd-wrap">
     <section class="sd-section">
-      <h2>Layer 1 — Everyday Words First</h2>
+      <h2>What Happens in Everyday Words</h2>
       <div class="sd-box">
         <p><strong>Everyday words:</strong> dot, guess, pair, snap, stuck</p>
         <p>Without knowing which camera dot matches which spot on the model, solving pose directly is hard. Start from a rough guess, pair each dot with its closest model spot, and snap the model cleanly onto those pairs. Repeating that two-step loop pulls the shape tightly onto the dots.</p>
@@ -51,7 +51,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>5-Rung Why-Ladder</h2>
+      <h2>Why It Works, Step by Step</h2>
       <div class="sd-box">
         <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Iterative Closest Point (ICP) alternates between pairing each camera depth point with its nearest point on a 3D model and solving the exact closed-form rigid rotation/translation that aligns those pairs.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Once correspondences are guessed, the optimal 3D rigid alignment has an exact fast SVD solution, monotonically shrinking alignment error at each iteration.</p></div>
@@ -61,7 +61,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <h2>Everyday Analogy &amp; Where It Transfers</h2>
       <div class="sd-box">
         <p><strong>Familiar situation:</strong> Fitting a jigsaw piece into a puzzle border by nudging it slightly until the nearest edges line up.</p>
         <p><strong>What the analogy does not preserve:</strong> Jigsaw pieces give physical pushback when misaligned, whereas depth clouds have missing occluded backsides and background clutter that can pull nearest-point matches astray.</p>
@@ -73,7 +73,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <h2>Formal Terms &amp; Verified Sources</h2>
       <div class="sd-box">
         <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Iterative Closest Point (ICP)</strong></td><td>Alternating nearest-neighbor matching and closed-form rigid-body alignment to refine 3D pose.</td></tr><tr><td><strong>SE(3) rigid transform</strong></td><td>A 3D rotation and translation that moves an object without stretching or bending it.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-manipulation-toc.html</code> (SHA-256: <code>6c90e02122fe27f4...</code>, scope: <code>selected_sections_read</code>)</p>
@@ -86,8 +86,8 @@
 
   <footer class="sd-footer">
     <div class="sd-wrap">
-      <strong>MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+      <strong>MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)</strong> · Source-pinned first-principles research notes.
+      All draft notes remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
     </div>
   </footer>
   <script>

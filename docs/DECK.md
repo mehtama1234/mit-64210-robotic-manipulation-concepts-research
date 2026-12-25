@@ -1,6 +1,6 @@
 # Six Physical Boundaries Decide Whether a Robot Arm Succeeds or Breaks
 
-- **Repository:** `mit-64210-robotic-manipulation-concepts-research`
+- **Course:** MIT 6.4210 — Robotic Manipulation
 - **review_status:** `draft_awaiting_meaning_review` · **claims_allowed:** `false`
 - **Primary Source:** `raw-material/sources/mit-manipulation-toc.html` (SHA-256: `6c90e02122fe27f465a9a3736c9a6011595699cc3338bac83ca6019482ec4263`, `selected_sections_read`)
 - **Grounded In:** `research/deep-surveys/*.md` and `data/exports/lab-verification-results.json`
@@ -9,13 +9,13 @@
 
 ---
 
-## Slide 1 — The Core Thesis
+## Open-Air Geometry Forgives; Physical Contact Does Not
 - **Open-air geometry is forgiving; physical contact and choice are not.**
 - Across six MIT 6.4210 manipulation principles verified in `data/exports/lab-verification-results.json`, failure happens when a controller crosses a sharp boundary in friction, joint reach, surface stiffness, starting pose, narrow corridors, or split human demonstrations.
 
 ---
 
-## Slide 2 — Grasp Physics: Friction Cones (`lab01`)
+## Squeezing Harder Holds Only Inside the Friction Cone
 - **Why does squeezing harder sometimes eject an object faster?**
 - Sideways grip is capped at $\mu f_n$, forming a friction cone of half-angle $\alpha = \arctan(\mu)$.
 - **Dry cone ($26.57^\circ$):** A $15^\circ$ contact holds with $0.0\text{ N}$ ejection at both $10\text{ N}$ and $100\text{ N}$.
@@ -24,7 +24,7 @@
 
 ---
 
-## Slide 3 — Arm Reach: Damped Inverse Kinematics (`lab02`)
+## A Small Damping Cushion Caps Straight-Arm Speed Spikes
 - **Why does a slow straight-line hand command whip a nearly straight elbow?**
 - Near a straight elbow, the smallest directional gain drops toward zero, so undamped solvers divide by near-zero.
 - **Bent ($45^\circ$):** Undamped speed is a calm $2.613\text{ rad/s}$.
@@ -33,7 +33,7 @@
 
 ---
 
-## Slide 4 — Touch Control: Soft Spring-Like Force Control (`lab03`)
+## Soft Spring Control Absorbs Camera Error Against Hard Walls
 - **Why does a $2\text{ mm}$ camera error make a rigid arm slam into a table?**
 - In open air, both stiff position control and soft spring-like force control have $0.0\text{ mm}$ error.
 - Against a $50{,}000\text{ N/m}$ wall with a $2.0\text{ mm}$ offset:
@@ -42,7 +42,7 @@
 
 ---
 
-## Slide 5 — 3D Pose Estimation: Local Basins in ICP (`lab04`)
+## Nearest-Point Shape Matching Needs a Good Starting Basin
 - **Why does nearest-point shape matching work from $15^\circ$ off yet fail from $165^\circ$ off?**
 - Iterative Closest Point pairs each point to its nearest neighbor and solves for the rigid rotation and shift.
 - **$15^\circ$ initial error:** Snaps cleanly to $0.0$ RMSE.
@@ -50,7 +50,7 @@
 
 ---
 
-## Slide 6 — Whole-Arm Motion: Joint-Space Maps (`lab05`)
+## Joint-Space Maps Keep the Whole Arm Clear of Obstacles
 - **Why does a clear straight line for the hand still crash the elbow?**
 - Interpolating only the hand hits the obstacle at $10$ of $21$ waypoints.
 - **Joint-space search:** Plans all joints at once and clears in $15$ steps.
@@ -58,7 +58,7 @@
 
 ---
 
-## Slide 7 — Imitation Learning: Multimodal Denoising (`lab06`)
+## Step-by-Step Denoising Picks One Safe Path Instead of Averaging
 - **Why does averaging safe human paths steer straight into an obstacle?**
 - With valid paths at $y = \pm 0.8$ around a $0.35$-radius obstacle:
   - **Mean-squared-error averaging:** Predicts $y = 0.0$ at a $50/50$ split and crashes until one side exceeds $p^* = 0.71875$.
@@ -66,6 +66,6 @@
 
 ---
 
-## Slide 8 — Synthesis & Review Status
+## Every Manipulation Failure Is a Boundary Crossing
 - Every manipulation failure above is a boundary crossing: cone angle, straight-arm reach, wall stiffness, pose basin, corridor width, or mode balance.
 - **Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` until human Meaning Review.

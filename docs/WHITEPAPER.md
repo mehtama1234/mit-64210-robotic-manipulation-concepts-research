@@ -1,6 +1,6 @@
 # Robotic Manipulation Fails When Geometry, Force, and Choice Boundaries Are Ignored
 
-- **Repository:** `mit-64210-robotic-manipulation-concepts-research`
+- **Course:** MIT 6.4210 — Robotic Manipulation
 - **review_status:** `draft_awaiting_meaning_review` · **claims_allowed:** `false`
 - **Primary Source:** `raw-material/sources/mit-manipulation-toc.html` (SHA-256: `6c90e02122fe27f465a9a3736c9a6011595699cc3338bac83ca6019482ec4263`, `selected_sections_read`)
 - **Grounded In:** `research/deep-surveys/*.md` and `data/exports/lab-verification-results.json` (`labs/lab01` through `labs/lab06`)
@@ -9,7 +9,7 @@
 
 ---
 
-## Executive Summary
+## Six Sharp Boundaries Where Open-Air Robot Rules Break Down
 Robotic manipulation breaks down at six sharp boundaries where geometry, contact forces, camera error, or multi-choice human demonstrations meet physical limits. Across six deterministic verification labs (`data/exports/lab-verification-results.json`), the same pattern holds: blind position or averaging rules fail catastrophically past a critical threshold, while geometry-aware and force-aware rules remain safe and bounded.
 
 | Lab | Mechanism | Fundamental Limit | Verified Quantitative Result |

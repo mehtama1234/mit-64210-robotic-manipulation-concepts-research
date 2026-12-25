@@ -1,6 +1,6 @@
 # A Small Damping Cushion Stops Straight-Arm Joint Speeds From Blowing Up
 
-- **Repository:** `mit-64210-robotic-manipulation-concepts-research`
+- **Course:** MIT 6.4210 — Robotic Manipulation
 - **Topic Slug:** `jacobian-kinematic-singularities`
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`

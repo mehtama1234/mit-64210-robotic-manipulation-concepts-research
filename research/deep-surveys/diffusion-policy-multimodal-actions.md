@@ -1,6 +1,6 @@
 # Step-by-Step Denoising Avoids the Mid-Obstacle Trap of Averaging Two Valid Paths
 
-- **Repository:** `mit-64210-robotic-manipulation-concepts-research`
+- **Course:** MIT 6.4210 — Robotic Manipulation
 - **Topic Slug:** `diffusion-policy-multimodal-actions`
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`

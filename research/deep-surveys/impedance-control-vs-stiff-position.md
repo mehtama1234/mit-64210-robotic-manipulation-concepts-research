@@ -1,6 +1,6 @@
 # Soft Spring-Like Force Control Prevents Millimeter Camera Errors From Breaking Hardware
 
-- **Repository:** `mit-64210-robotic-manipulation-concepts-research`
+- **Course:** MIT 6.4210 — Robotic Manipulation
 - **Topic Slug:** `impedance-control-vs-stiff-position`
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
